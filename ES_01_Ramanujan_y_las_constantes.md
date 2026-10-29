@@ -1,3 +1,5 @@
+![CLASES: un mundo matemático — Víctor Estrada Díaz](img/CLASES_mundo_matematico.png)
+
 RAMANUJAN, π Y LA ESTRUCTURA QUE RELACIONA LAS CONSTANTES
 
 CLASES · Artículo 01
@@ -228,6 +230,8 @@ CLASES: UN NUEVO PROYECTO DESDE UNIHOLOG
 
 Este es el punto de partida del nuevo proyecto CLASES: una investigación que toma como base mis clases de UNIHOLOG.
 
+Los antecedentes directos de esta propuesta son ES_49, donde desarrollo el nexo discreto-continuo mediante clases de equivalencia, y ES_50, donde planteo la primalidad estructural y la dependencia entre esas clases. Como desarrollo complementario, ES_51 estudia el grado estructural de ñ y la no circularidad de G. Los tres artículos pertenecen a UNIHOLOG y se indican en las referencias para poder consultar sus definiciones y argumentos completos.
+
 El objetivo será precisar sus elementos, definir las transformaciones admisibles y estudiar qué relaciones permanecen invariantes.
 
 Después habrá que comprobar qué estructura forman esas transformaciones: un grupo, cuando satisfagan sus condiciones, u otra estructura algebraica cuando no las satisfagan.
@@ -307,4 +311,23 @@ https://estradad.es/licencia.php
 
 #CLASES #Ramanujan #Pi #Matemáticas #TeoríaDeGrupos #Constantes #UNIHOLOG #EinsteinVED #Investigación
 
+## TRABAJOS RELACIONADOS
+
+Víctor Estrada Díaz. ES_49 — El nexo discreto-continuo mediante clases de equivalencia. UNIHOLOG.
+
+Introduce las clases de equivalencia que reúnen expresiones distintas capaces de determinar una misma constante; es el punto de partida de la propuesta de CLASES.
+
+[Consultar el PDF de ES_49](https://estradad.es/teorias/pdf/UNIHOLOG/ES_49_nexo_discreto_continuo.pdf)
+
+Víctor Estrada Díaz. ES_50 — Primalidad estructural de las clases U_c y el grado de ñ. UNIHOLOG.
+
+Plantea la dependencia entre clases y su primalidad estructural, como antecedente de la búsqueda de relaciones entre constantes.
+
+[Consultar el PDF de ES_50](https://estradad.es/teorias/pdf/UNIHOLOG/ES_50_primalidad_estructural_U.pdf)
+
+Víctor Estrada Díaz. ES_51 — El grado estructural de ñ y la no circularidad de G. UNIHOLOG.
+
+Desarrolla el grado estructural y la cuestión de la no circularidad, relevantes para distinguir una relación deducida de una reformulación de valores ya introducidos.
+
+[Consultar el PDF de ES_51](https://estradad.es/teorias/pdf/UNIHOLOG/ES_51_grado_de_%C3%B1_y_no_circularidad.pdf)
 

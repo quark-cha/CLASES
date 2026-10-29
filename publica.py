@@ -233,7 +233,7 @@ def main():
     global PUBLICAR_WEB
     parser = argparse.ArgumentParser(description='Preparar y publicar CLASES')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--linkedin', action='store_true', help='Generar versiones y PDF locales para LinkedIn, sin publicar')
+    mode.add_argument('--linkedin', action='store_true', help='Generar artículos TXT Unicode locales para LinkedIn, sin publicar')
     mode.add_argument('--web', action='store_true', help='Subir los resultados a la web del autor')
     mode.add_argument('--solo-zip', action='store_true', help='Preparar únicamente el ZIP local, sin publicar')
     mode.add_argument('--preparar-web', action='store_true', help='Preparar ZIP y página web local sin convertir documentos ni subir archivos')
@@ -248,10 +248,9 @@ def main():
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8')
     if args.linkedin:
-        from PackPublica.publicar import Publicar
         from linkedin import generar_linkedin
         os.chdir(PROJECT_DIR)
-        generar_linkedin(PROJECT_DIR, Publicar(__file__), crear=True, revisado=args.revisado)
+        generar_linkedin(PROJECT_DIR, crear=True, revisado=args.revisado)
         return
 
     from empaquetado import preparar_paquete, preparar_web

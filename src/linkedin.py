@@ -5,16 +5,15 @@ No publica en LinkedIn, web, GitHub ni Zenodo.
 """
 from __future__ import annotations
 
-import base64
 import hashlib
-import html
 import json
 from pathlib import Path
 import re
 from fuentes import write_current, encode
+from linkedin_texto import article_text, with_pdf_link
 
 ARTICLE = re.compile(r'^[A-Za-z]{2}_\d+(?:[_\-\s].*)?$')
-FORMATS = {'.md', '.pdf', '.html', '.docx', '.odt', '.json', '.lean', '.pl'}
+FORMATS = {'.txt', '.md', '.pdf', '.html', '.docx', '.odt', '.json', '.lean', '.pl'}
 
 
 def es_version_linkedin(path):
@@ -30,9 +29,9 @@ def preparar_variantes(root, crear=True, revisado=False):
     root = Path(root)
     state_file = root / 'logs/linkedin_estado.json'
     state = json.loads(state_file.read_text(encoding='utf-8')) if state_file.exists() else {}
-    documents = [p for p in root.iterdir() if p.is_file() and p.suffix.casefold() == '.md' and ARTICLE.fullmatch(p.stem)]
+    documents = [p for p in root.iterdir() if p.is_file() and p.suffix.casefold() in {'.md', '.txt'} and ARTICLE.fullmatch(p.stem)]
     variants = {p.name: p for p in documents if es_version_linkedin(p)}
-    bases = [p for p in documents if not es_version_linkedin(p)]
+    bases = [p for p in documents if p.suffix.casefold() == '.md' and not es_version_linkedin(p)]
     base_map = {}
     for base in bases:
         existing = [p for p in variants.values()
@@ -40,7 +39,7 @@ def preparar_variantes(root, crear=True, revisado=False):
         if existing:
             base_map.update({p.name: base for p in existing})
         elif crear:
-            variant = base.with_name(base.stem + '_linkedin.md')
+            variant = base.with_name(base.stem + '_linkedin.txt')
             variants[variant.name] = variant
             base_map[variant.name] = base
     prepared = []
@@ -50,6 +49,8 @@ def preparar_variantes(root, crear=True, revisado=False):
         source_hash = sha(data) if data is not None else None
         previous = state.get(variant.name, {})
         current = variant.read_bytes() if variant.exists() else None
+        if data is not None and variant.suffix.casefold() == '.txt':
+            data = with_pdf_link(article_text(data.decode('utf-8-sig')), base).encode('utf-8')
         automatic = previous.get('automatic', current == data)
         if current is None:
             if data is None:
@@ -70,52 +71,24 @@ def preparar_variantes(root, crear=True, revisado=False):
     return state_file, state, prepared
 
 
-def generar_linkedin(root, publisher, crear=True, revisado=False):
-    from PackPublica.logging import document_work
+def generar_linkedin(root, publisher=None, crear=True, revisado=False):
+    """Genera artículos TXT locales; conserva la edición del autor y no publica."""
     root = Path(root)
     state_file, state, variants = preparar_variantes(root, crear, revisado)
-    cover = root / 'img/CLASES_mundo_matematico.png'
-    cover_bytes = cover.read_bytes() if cover.exists() else b''
-    profile = sha(b'linkedin-A4-v4' + cover_bytes)
     results = []
     for variant, base, source_hash, data, automatic, previous in variants:
-        destination = root / 'linkedin' / variant.with_suffix('.pdf').name
-        with document_work(variant):
-            current_hash = sha(data)
-            if (previous.get('variant_sha256') == current_hash and
-                    previous.get('profile') == profile and destination.is_file()):
-                state[variant.name] = {'source_sha256': source_hash, 'variant_sha256': current_hash,
-                                       'automatic': automatic, 'profile': profile,
-                                       'pdf': str(destination.relative_to(root))}
-                write_current(state_file, encode(state))
-                results.append(destination)
-                continue
-            md = publisher.test(variant.stem)
-            rendered = md.html(guardar=False)
-            title = next((line.strip().lstrip('#').strip() for line in data.decode('utf-8-sig').splitlines() if line.strip()), variant.stem)
-            image = '<img src="data:image/png;base64,' + base64.b64encode(cover_bytes).decode('ascii') + '" alt="CLASES">' if cover_bytes else ''
-            front = '<section class="linkedin-cover">' + image + '<h1>' + html.escape(title) + '</h1><p>Víctor Estrada Díaz</p></section>'
-            style = '''<style>
-@page{size:A4;margin:18mm;@bottom-center{content:'CLASES - ' counter(page);font-size:10px;color:#536273}}body{font-size:19px;line-height:1.5;max-width:none}
-.linkedin-cover{break-after:page;text-align:center;padding-top:15mm}
-.linkedin-cover img{width:100%;height:auto}.linkedin-cover h1{font-size:28px;line-height:1.25;margin-top:18mm}
-.linkedin-cover p{font-size:19px}math[display="block"]{break-inside:avoid;max-width:100%;margin:1em 0}
-p{orphans:3;widows:3}.math-lead{break-after:avoid}h1,h2,h3{break-after:avoid}
-</style>'''
-            rendered.contenido = re.sub(r'<p>((?:(?!</p>).)*:)</p>\s*(?=<math\b|<p>\s*<math\b)',
-                                       r'<p class="math-lead">\1</p>', rendered.contenido, flags=re.S)
-            rendered.contenido = re.sub(r'''(<math\b(?![^>]*display=["']block["'])[^>]*>(?:(?!</math>).)*</math>)([.,;:!?])''',
-                                       r'<span style="white-space:nowrap;display:inline-block">\1\2</span>',
-                                       rendered.contenido, flags=re.S)
-            rendered.contenido = rendered.contenido.replace('</head>', style + '</head>', 1)
-            rendered.contenido = rendered.contenido.replace('<body>', '<body>' + front, 1)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            rendered.pdf(page_size='A4').save(destination)
-            if variant.read_bytes() != data or (base.exists() and sha(base.read_bytes()) != source_hash):
-                raise RuntimeError('El texto cambió durante la generación; no se marca la versión LinkedIn como terminada')
-            state[variant.name] = {'source_sha256': source_hash, 'variant_sha256': current_hash,
-                                   'automatic': automatic, 'profile': profile,
-                                   'pdf': str(destination.relative_to(root))}
-            write_current(state_file, encode(state))
-            results.append(destination)
+        destination = root / 'linkedin' / variant.with_suffix('.txt').name
+        plain = article_text(data.decode('utf-8-sig')) if variant.suffix.casefold() == '.md' else data.decode('utf-8-sig')
+        plain = with_pdf_link(plain, base)
+        # Rechazar LaTeX pendiente incluso cuando la fuente ya sea TXT.
+        if '$' in plain or re.search(r'\\[A-Za-z]+', plain):
+            raise ValueError(f'Quedan fórmulas sin convertir en {variant.name}')
+        if variant.read_bytes() != data or (base.exists() and sha(base.read_bytes()) != source_hash):
+            raise RuntimeError('El texto cambió durante la generación')
+        write_current(destination, plain.encode('utf-8'))
+        state[variant.name] = {'source_sha256': source_hash, 'variant_sha256': sha(data),
+                               'automatic': automatic, 'profile': 'linkedin-txt-unicode-v1',
+                               'txt': str(destination.relative_to(root))}
+        write_current(state_file, encode(state))
+        results.append(destination)
     return results

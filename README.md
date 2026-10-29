@@ -117,19 +117,19 @@ publica automáticamente en Zenodo. El archivo que se entregue allí será
 python publica.py --linkedin
 ```
 
-Se reconocen los nombres terminados en `linkedin` antes de la extensión, con o sin
-separador y sin distinguir mayúsculas. La generación automática usa `_linkedin.md`.
-Por ejemplo, `ES_01_Ramanujan_y_las_constantes_linkedin.md`, con fórmulas
-`$...$` y `$$...$$`. El PDF se guarda en `linkedin/` con el mismo nombre base.
-Incluye el texto completo, portada y fórmulas maquetadas en A4.
+Se reconocen los nombres terminados en `linkedin`, con o sin separador y sin
+distinguir mayúsculas. La variante nueva es `_linkedin.txt`: texto plano UTF-8,
+con fórmulas Unicode, sin marcas Markdown ni órdenes LaTeX. Se conserva todo
+el artículo y se añade al final el enlace al PDF completo de la web del autor.
+La copia lista para pegar se guarda en `linkedin/` con extensión `.txt`.
+Las variantes `.md` existentes siguen siendo compatibles como fuentes editables.
 
-Las variantes LinkedIn y sus PDF quedan excluidos del catálogo web, GitHub y
-el ZIP de Zenodo. Los artículos normales mantienen su publicación habitual.
-El PDF se sube manualmente a LinkedIn como documento; el programa no publica
-ni envía nada a LinkedIn. Las ejecuciones normales también actualizan las
-variantes que ya existan, sin crear una versión social de cada documento nuevo.
+Las variantes LinkedIn (incluidos TXT y PDF anteriores) quedan excluidas del
+catálogo web, GitHub y el ZIP de Zenodo. Los artículos normales mantienen su
+publicación habitual. La generación no publica ni envía nada a LinkedIn.
+Las ejecuciones normales actualizan las variantes existentes, sin crear otras.
 
-La primera variante es una copia exacta del Markdown normal. Si se conserva
+La primera variante TXT conserva el texto del Markdown normal, con las fórmulas convertidas y el enlace final. Si se conserva
 sin ediciones propias, se actualiza cuando cambia el artículo base. Si tiene
 una edición propia y cambia el base, el programa se detiene para revisar ambas
 versiones, sin sobrescribir el texto del autor.
