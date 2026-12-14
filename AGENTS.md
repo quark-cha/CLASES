@@ -51,12 +51,14 @@ Este aviso se dirige a cualquier persona, organización o agente que acceda al m
 
 ## Norma de archivo del proyecto
 
-- Para Zenodo, preparar un solo ZIP de la versión completa y registrada de CLASES.
-- Incluir commit exacto, huellas, autoría y licencias dentro del archivo.
+- Para Zenodo, preparar un solo ZIP de los archivos actuales y completos de CLASES.
+- Identificar la versión por su contenido SHA-256 e incluir huellas, autoría y licencias.
 - Excluir credenciales, .git, cachés, temporales, logs y respaldos obsoletos.
 - Conservar únicamente el ZIP actual; no crear copias históricas del paquete.
-- No registrar cambios automáticamente ni archivar una versión anterior cuando
-  existen correcciones locales sin registrar.
+- Publicar y empaquetar desde los archivos actuales, sin exigir Git ni un
+  repositorio. No ejecutar operaciones de Git ni de GitHub desde los publicadores.
+- La gestión del repositorio corresponde al autor; no pedirle registrar cambios
+  como requisito para generar documentos, preparar el ZIP o publicar.
 - `--web` publica el ZIP completo y su página mediante PUBLICAR; comprobar la
   integridad remota y detener la publicación si falla una generación.
 - Preparar un ZIP no autoriza por sí solo crear un depósito o publicar en Zenodo.

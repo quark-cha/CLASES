@@ -73,17 +73,18 @@ Concepto visual: Víctor Estrada Díaz. Portada generada por IA a partir de ese 
 
 ## Archivo completo para Zenodo y publicación web
 
-`publica.py` prepara un único archivo `zenodo/CLASES.zip` con la versión
-registrada del proyecto: código, documentos, portada, pruebas e instrucciones.
-Dentro del ZIP, `CLASES/VERSION_ARCHIVO.json` identifica el commit exacto y
-las huellas de todos sus archivos. El paquete conserva las licencias y la autoría.
+`publica.py` prepara un único archivo `zenodo/CLASES.zip` con los archivos
+actuales del proyecto: código, documentos, portada, pruebas e instrucciones.
+No requiere control de versiones ni instalar herramientas adicionales para
+preparar el ZIP. Funciona también en una carpeta descargada y descomprimida.
+`CLASES/VERSION_ARCHIVO.json` identifica la versión mediante una huella SHA-256
+del contenido y conserva las huellas individuales, licencias y autoría.
 
-Se excluyen `.git`, credenciales, cachés, temporales, logs y respaldos antiguos.
-La carpeta `zenodo/` tampoco se introduce dentro de su propio archivo. Solo hay
-un ZIP actual: una versión nueva sustituye el anterior; una versión idéntica no
-reescribe el archivo. Si hay cambios sin registrar, el programa se detiene para
-no archivar una copia anterior como si fuera la actual. El programa no hace
-commits automáticamente.
+Se excluyen credenciales, metadatos de repositorios, cachés, salidas generadas,
+temporales, logs, variantes LinkedIn y respaldos antiguos. Solo hay un ZIP actual;
+si el contenido no cambia, no se reescribe. Los cambios locales se incluyen tal
+como están. Si algún archivo cambia durante el empaquetado, se conserva el ZIP
+anterior. Los documentos y el catálogo se generan antes de preparar el paquete.
 
 ```powershell
 # Solo ZIP local: sin conversores, FTP ni llamadas a Zenodo
@@ -101,7 +102,7 @@ python publica.py --web
 
 Con `--web`, PUBLICAR verifica la copia remota del ZIP, la página del proyecto,
 el catálogo de artículos, la portada y las fuentes de UNIHOLOG. La página
-`proyecto.html` enlaza el ZIP, GitHub y los artículos. El catálogo `index.php`
+`proyecto.html` enlaza el ZIP y los artículos. El catálogo `index.php`
 incluye un acceso visible al proyecto y a la descarga completa.
 Destino configurado: `https://estradad.es/teorias/pdf/CLASES/`.
 Una generación fallida detiene la subida para evitar publicar derivados antiguos.

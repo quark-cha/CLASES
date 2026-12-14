@@ -32,11 +32,12 @@ No demuestra las evaluaciones elípticas de partida ni relaciones físicas nueva
 
 ## Empaquetado y página del proyecto
 
-`empaquetado.py` prepara `zenodo/CLASES.zip` desde el commit local actual.
-Requiere Git instalado, además de Python. No consulta remotos ni accede a Zenodo.
-Incluye el proyecto registrado y un manifiesto con commit y SHA-256. Rechaza
-cambios locales sin registrar, enlaces y submódulos para no sustituir fuentes
-actuales por una copia anterior ni incorporar rutas externas.
+`empaquetado.py` prepara `zenodo/CLASES.zip` desde los archivos actuales.
+No requiere repositorio ni herramientas de control de versiones. Incluye el
+contenido local y un manifiesto con versión SHA-256 y huellas individuales.
+Excluye salidas generadas, credenciales, cachés, temporales y variantes LinkedIn.
+Verifica que las fuentes no cambien mientras prepara el archivo ni antes de
+publicarlo. No consulta servicios externos ni accede a Zenodo.
 
 ```powershell
 python publica.py --solo-zip

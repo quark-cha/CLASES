@@ -261,12 +261,7 @@ def main():
     if (PROJECT_DIR / 'documentos/UNIHOLOG/manifest.json').is_file():
         source = PROJECT_DIR.parent / 'UNIHOLOG'
         verify(PROJECT_DIR, source if source.is_dir() else None)
-    package, metadata = preparar_paquete(PROJECT_DIR)
-    print(f'[ZIP] {package} · versión {metadata["commit"][:12]} · {len(metadata["files"])} archivos')
-    if args.solo_zip:
-        return
-
-    if not args.preparar_web:
+    if not args.solo_zip and not args.preparar_web:
         from PackPublica.publicar import Publicar
         publica = Publicar(__file__)
         publica.FORZADO = False
@@ -275,6 +270,11 @@ def main():
         generar_derivados(md_objects)
         from linkedin import generar_linkedin
         generar_linkedin(PROJECT_DIR, publica, crear=False)
+
+    package, metadata = preparar_paquete(PROJECT_DIR)
+    print(f'[ZIP] {package} · versión {metadata["version"][:12]} · {len(metadata["files"])} archivos')
+    if args.solo_zip:
+        return
 
     pdf_dir = asegurar_pdfs_publicables()
     copiar_web_base_a_pdfs(pdf_dir)

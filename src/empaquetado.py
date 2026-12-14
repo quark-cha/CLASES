@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
-import subprocess
 import tempfile
 import zipfile
 import html
@@ -18,7 +17,8 @@ EXCLUDED_DIRS = {
     '.git', '.ssh', '.aws', '.azure', '.gnupg', '.kube', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache',
     '.venv', 'venv', 'node_modules', 'logs', 'tmp', 'temp', 'backups',
     'backup', 'bck', 'old', 'sav', 'anterior', 'historial', 'respaldos',
-    'zenodo', 'dist', 'build', 'linkedin',
+    'zenodo', 'dist', 'build', 'linkedin', 'htmls', 'pdfs', 'docxs', 'odts',
+    'json', 'lean', 'prolog',
 }
 SECRET_NAMES = {'id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519', '.git-credentials', 'credentials', '.netrc', '.npmrc', '.pypirc', 'credentials.json', 'credentials.txt',
                 'secrets.json', 'secrets.yaml', 'secrets.yml', 'token.txt', 'tokens.txt'}
@@ -28,9 +28,11 @@ def eligible(name: str) -> bool:
     path = PurePosixPath(name)
     if path.is_absolute() or '..' in path.parts or '\\' in name:
         raise ValueError(f'Ruta no admisible: {name}')
-    if any(part.casefold() in EXCLUDED_DIRS for part in path.parts[:-1]):
+    if any(part.casefold() in EXCLUDED_DIRS for part in path.parts):
         return False
     filename = path.name.casefold()
+    if filename == 'version_archivo.json' or re.fullmatch(r'hashes.*\.json', filename):
+        return False
     if path.stem.casefold().endswith('linkedin') and path.suffix.casefold() in {'.txt', '.md', '.pdf', '.html', '.docx', '.odt', '.json', '.lean', '.pl'}:
         return False
     if filename.startswith('.env') or filename in SECRET_NAMES:
@@ -38,14 +40,6 @@ def eligible(name: str) -> bool:
     if path.suffix.casefold() in {'.pem', '.key', '.p12', '.pfx', '.kdbx', '.keystore', '.pyc', '.pyo', '.tmp'}:
         return False
     return not re.search(r'\.bak(?:\.|$)|\.old$|\.orig$|~$|\.antes_|\.backup', filename)
-
-
-def git(root: Path, *args: str) -> bytes:
-    process = subprocess.run(['git', '-C', str(root), *args], capture_output=True, check=False)
-    if process.returncode:
-        raise RuntimeError('Git no pudo comprobar la versión local de CLASES: ' +
-                           process.stderr.decode('utf-8', errors='replace').strip())
-    return process.stdout
 
 
 def sha(data: bytes) -> str:
@@ -80,43 +74,61 @@ def verify_package(package: Path):
                 raise ValueError(f'Contenido distinto al manifiesto: {relative}')
         if set(names) != expected:
             raise ValueError('El contenido del ZIP no coincide con el manifiesto')
+        if metadata.get('version') != _version(metadata['files']):
+            raise ValueError('La huella de versión del ZIP no coincide con su manifiesto')
         return metadata
+
+
+def _snapshot(root: Path):
+    """Lee los archivos actuales, excluyendo salidas, credenciales y metadatos."""
+    root = root.resolve()
+    if not (root / 'publica.py').is_file() or not (root / 'src').is_dir():
+        raise RuntimeError('La carpeta debe contener publica.py y src para empaquetar CLASES')
+    contents = []
+    for folder, dirs, files in os.walk(root, followlinks=False):
+        current = Path(folder)
+        kept = []
+        for name in sorted(dirs):
+            path = current / name
+            relative = path.relative_to(root).as_posix()
+            if not eligible(relative):
+                continue
+            if (path.is_symlink() or getattr(path.lstat(), 'st_file_attributes', 0) & 0x400
+                    or not path.resolve().is_relative_to(root)):
+                raise RuntimeError('No se empaquetan enlaces a carpetas: ' + relative)
+            kept.append(name)
+        dirs[:] = kept
+        for name in sorted(files):
+            path = current / name
+            relative = path.relative_to(root).as_posix()
+            if not eligible(relative):
+                continue
+            if path.is_symlink() or not path.resolve().is_relative_to(root):
+                raise RuntimeError('No se empaquetan enlaces a archivos: ' + relative)
+            contents.append((relative, path.read_bytes(), False))
+    return sorted(contents)
+
+
+def _file_records(contents):
+    return [{'path': name, 'sha256': sha(data), 'bytes': len(data)}
+            for name, data, executable in contents]
+
+
+def _version(records):
+    return sha(json.dumps(records, ensure_ascii=False, sort_keys=True,
+                          separators=(',', ':')).encode('utf-8'))
 
 
 def preparar_paquete(root: Path):
     root = root.resolve()
-    actual_root = Path(git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip()).resolve()
-    if actual_root != root:
-        raise RuntimeError('CLASES debe tener su propio repositorio Git; no se empaqueta el proyecto padre')
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'):
-        raise RuntimeError('Hay cambios sin registrar en CLASES. Revisarlos y registrarlos antes de crear el ZIP de versión.')
-    commit = git(root, 'rev-parse', 'HEAD').decode('ascii').strip()
-    tree = git(root, 'ls-tree', '-rz', '--full-tree', 'HEAD')
-    contents = []
-    for record in tree.split(b'\0'):
-        if not record:
-            continue
-        properties, raw_name = record.split(b'\t', 1)
-        mode, kind, object_id = properties.split()
-        name = raw_name.decode('utf-8')
-        if name == 'VERSION_ARCHIVO.json':
-            raise RuntimeError('VERSION_ARCHIVO.json está reservado para el manifiesto del ZIP')
-        if not eligible(name):
-            continue
-        if mode not in (b'100644', b'100755') or kind != b'blob':
-            raise RuntimeError(f'No se empaquetan enlaces ni submódulos como archivos: {name}')
-        data = git(root, 'cat-file', 'blob', object_id.decode('ascii'))
-        contents.append((name, data, mode == b'100755'))
-    if not contents:
-        raise RuntimeError('No hay archivos de proyecto para empaquetar')
+    contents = _snapshot(root)
+    records = _file_records(contents)
     metadata = {
         'project': 'CLASES', 'author': 'Víctor Estrada Díaz',
-        'repository': 'https://github.com/quark-cha/CLASES',
-        'commit': commit,
+        'version': _version(records),
         'licenses': {'text': 'CC BY-NC-SA 4.0', 'code': 'HL3',
                      'author_terms': 'https://estradad.es/licencia.php'},
-        'files': [{'path': name, 'sha256': sha(data), 'bytes': len(data)}
-                  for name, data, executable in sorted(contents)],
+        'files': records,
     }
     destination = root / 'zenodo' / 'CLASES.zip'
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -124,16 +136,13 @@ def preparar_paquete(root: Path):
         temporary = Path(stream.name)
     try:
         with zipfile.ZipFile(temporary, 'w') as archive:
-            for name, data, executable in sorted(contents):
+            for name, data, executable in contents:
                 _member(archive, 'CLASES/' + name, data, executable)
             _member(archive, 'CLASES/VERSION_ARCHIVO.json',
                     (json.dumps(metadata, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
         verify_package(temporary)
-        # Cancelar si el autor modifica el proyecto durante el empaquetado.
-        if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'):
+        if _file_records(_snapshot(root)) != records:
             raise RuntimeError('El proyecto cambió durante el empaquetado; se conserva el ZIP anterior')
-        if git(root, 'rev-parse', 'HEAD').decode('ascii').strip() != commit:
-            raise RuntimeError('El commit cambió durante el empaquetado; se conserva el ZIP anterior')
         if not destination.exists() or sha(destination.read_bytes()) != sha(temporary.read_bytes()):
             os.replace(temporary, destination)
     finally:
@@ -149,7 +158,7 @@ def _write_current(path, data):
 
 def preparar_web(root: Path, package: Path, metadata):
     """Preparar la página y su descarga local; no realiza conexiones de red."""
-    if verify_package(package)['commit'] != metadata['commit']:
+    if verify_package(package)['version'] != metadata['version']:
         raise RuntimeError('El ZIP no corresponde a la versión de la página')
     comprobar_version(root, metadata)
     destination = root / 'pdfs'
@@ -187,12 +196,11 @@ padding:12px 18px;border-radius:6px;text-decoration:none;display:inline-block}sm
 <p>Un proyecto de investigación de <strong>Víctor Estrada Díaz</strong> sobre clases,
 transformaciones e invariantes, basado en UNIHOLOG.</p>
 <nav><a class="button" href="CLASES.zip" download>Descargar proyecto completo (ZIP)</a>
-<a class="button" href="https://github.com/quark-cha/CLASES">Ver en GitHub</a>
 <a class="button" href="index.php">Artículos del proyecto</a></nav>
-<p><small>Versión: ''' + html.escape(metadata['commit'][:12]) + '''.</small></p></section>
+<p><small>Versión: ''' + html.escape(metadata['version'][:12]) + '''.</small></p></section>
 <section><h2>Qué contiene la descarga</h2><p>Código, documentos de consulta, portada,
 pruebas, instrucciones y licencias. El archivo incluye la referencia exacta a su versión
-y las huellas de sus archivos.</p><p>Las herramientas se documentan en <a href="https://github.com/quark-cha/CLASES/tree/main/src">src</a>.</p></section>
+y las huellas de sus archivos.</p><p>Las herramientas se documentan en src/README.md dentro de la descarga.</p></section>
 <section><h2>Fuentes de UNIHOLOG</h2><ul>''' + ''.join(sources) + '''</ul>
 <p>Los documentos se conservan íntegros, con su autoría y procedencia. Las comprobaciones
 auxiliares no constituyen por sí mismas nuevas demostraciones matemáticas.</p></section>
@@ -205,7 +213,6 @@ auxiliares no constituyen por sí mismas nuevas demostraciones matemáticas.</p>
 
 
 def comprobar_version(root: Path, metadata):
-    if git(root, 'rev-parse', 'HEAD').decode('ascii').strip() != metadata['commit']:
-        raise RuntimeError('El ZIP pertenece a otro commit; preparar la versión actual antes de publicar')
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'):
-        raise RuntimeError('El proyecto tiene cambios sin registrar; no se publica una versión distinta del ZIP')
+    current = _file_records(_snapshot(root))
+    if current != metadata['files'] or _version(current) != metadata.get('version'):
+        raise RuntimeError('Los archivos actuales difieren del ZIP; preparar de nuevo antes de publicar')
