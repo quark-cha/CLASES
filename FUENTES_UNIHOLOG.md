@@ -10,7 +10,7 @@ Los originales permanecen allí. No se han usado traducciones ni totales como fu
 | [ES_49_nexo_discreto_continuo.md](documentos/UNIHOLOG/ES_49_nexo_discreto_continuo.md) | Definición de clases de equivalencia y nexo discreto-continuo | 17 |
 | [ES_50_primalidad_estructural_U.md](documentos/UNIHOLOG/ES_50_primalidad_estructural_U.md) | Clases U_c y dependencia estructural | 33 |
 | [ES_51_grado_de_ñ_y_no_circularidad.md](documentos/UNIHOLOG/ES_51_grado_de_ñ_y_no_circularidad.md) | Grado estructural y no circularidad | 14 |
-| [ES_46_RV6.md](documentos/UNIHOLOG/ES_46_RV6.md) | Contexto: clases de onda y transporte entre marcos | 4 |
+| [ES_46_RV6.md](documentos/UNIHOLOG/ES_46_RV6.md) | Contexto: clases de onda y transporte entre marcos | 8 |
 
 Las líneas y sus huellas exactas están en [manifest.json](documentos/UNIHOLOG/manifest.json).
 

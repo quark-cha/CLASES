@@ -39,7 +39,7 @@ def eligible(name: str) -> bool:
         return False
     if path.suffix.casefold() in {'.pem', '.key', '.p12', '.pfx', '.kdbx', '.keystore', '.pyc', '.pyo', '.tmp'}:
         return False
-    return not re.search(r'\.bak(?:\.|$)|\.old$|\.orig$|~$|\.antes_|\.backup', filename)
+    return not re.search(r'\.bak(?:[._-]|$)|\.py-save$|\.old$|\.orig$|~$|\.antes_|\.backup', filename)
 
 
 def sha(data: bytes) -> str:
@@ -126,7 +126,10 @@ def preparar_paquete(root: Path):
     metadata = {
         'project': 'CLASES', 'author': 'Víctor Estrada Díaz',
         'version': _version(records),
-        'licenses': {'text': 'CC BY-NC-SA 4.0', 'code': 'HL3',
+        'licenses': {'text': 'CC BY-NC-SA 4.0', 'code': 'LicenseRef-VED-HL3-NC-1.0',
+                     'base_code': 'HL3',
+                     'commercial_requires_written_authorization': True,
+                     'prior_grants_preserved': True,
                      'author_terms': 'https://estradad.es/licencia.php'},
         'files': records,
     }

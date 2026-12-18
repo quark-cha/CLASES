@@ -1,10 +1,24 @@
-# ES_46: DOCUMENTO 46 — REVISIÓN 6
+# ES_46_00: DEMOSTRACIÓN DE LA HIPÓTESIS DE RIEMANN — ÚLTIMA REVISIÓN: 46-RV6
 ## Demostración de la Hipótesis de Riemann mediante el teorema geométrico-topológico de estabilidad y los espacios de soluciones
+
+**Proyecto de verificación del documento original:** [DEMUESTRA / ES_46_RV6](https://estradad.es/teorias/pdf/DEMUESTRA/proyectos/ES_46_RV6/).
+
+DEMUESTRA contiene el proyecto de verificación del documento original en español. Ese proyecto es común a todas las traducciones y no dispone de versiones idiomáticas.
+
+Víctor Estrada Díaz reivindica en este desarrollo la demostración de la Hipótesis de Riemann y su establecimiento como teorema.
 
 **Marco:** Einstein–VED · UNIHOLOG  
 **Autor:** Víctor Estrada Díaz  
 **Carácter del documento:** versión final autocontenida del desarrollo deductivo que presenta la demostración de la Hipótesis de Riemann para establecerla como teorema.  
 **Principio metodológico:** una definición se introduce una vez; una proposición demostrada queda asentada y puede utilizarse posteriormente sin reabrir su demostración. Si una conclusión se sigue de las proposiciones asentadas, se afirma con la fuerza lógica que corresponde.
+
+## Apertura a la crítica y alcance de las pruebas
+
+Negar la crítica y el análisis es incompatible con la práctica científica. Ningún marco, resultado, prueba ni certificado queda exento de examen.
+
+Este trabajo no reivindica exclusividad ni inmunidad frente a la crítica. Las objeciones deben valorarse por sus argumentos y evidencias, con independencia de quién las formule; los errores, contraejemplos y refutaciones válidas exigen revisar las conclusiones afectadas.
+
+Las verificaciones acreditan únicamente las hipótesis, inferencias y procedimientos expresamente comprobados. Un resultado positivo no garantiza infalibilidad, y un resultado pendiente no equivale por sí solo a una refutación. La reutilización de una proposición dentro de una derivación no impide revisar su demostración.
 
 ---
 
@@ -726,6 +740,8 @@ v_{\rm onda}=c.
 }
 $$
 
+Deps: P_F1, A_L, A_LuzLocal, P_InvarianciaLuz, P_RapidezLuz
+
 En unidades naturales,
 
 $$
@@ -798,6 +814,8 @@ P_{F2}:
 F=dt^2+2dt.
 }
 $$
+
+Deps: P_F, P_F1, P_W, P_AntLimiteF, P_AntLimiteTiempoPropio, P_AntLimiteEspacioPropio
 
 Factorizando,
 
@@ -1349,6 +1367,8 @@ $$
 
 # 14. Partición topológica de $U_{\rm Rim}$
 
+El orden de la construcción parte de la coordenada $\rho_{\rm VED}$ y de la clasificación de estabilidad ya definida en $U_{\rm VED}$. Su transporte al universo correspondiente se denota aquí por $\rho_T$, para distinguirlo de la expresión analítica $\rho_R=|\Re(z)-1/2|$ que se introduce a continuación. La comparación entre ambas coordenadas se realiza sobre puntos correspondientes del mapa; no se identifica una con otra por compartir el nombre $\rho$.
+
 Para el sector no trivial definimos la distancia transversal al eje de simetría:
 
 $$
@@ -1468,6 +1488,18 @@ f(f^{-1}(z))=z.
 }
 $$
 
+### Coordenada transportada y conservación de la clasificación
+
+La coordenada procedente de $U_{\rm VED}$ se define en el universo correspondiente mediante $\rho_T(z):=\rho_{\rm VED}(f^{-1}(z))$. Aquí se utiliza la correspondencia invertible declarada, sobre todos sus puntos, tanto estables como inestables.
+
+Para cualquier $x$ de su dominio, la identidad $f^{-1}(f(x))=x$ da, por sustitución, $\rho_T(f(x))=\rho_{\rm VED}(f^{-1}(f(x)))=\rho_{\rm VED}(x)$. Para cualquier $z$ del universo de llegada, la igualdad $\rho_{\rm VED}(f^{-1}(z))=\rho_T(z)$ es la propia definición. Así se conserva el valor completo de la coordenada, no solo el valor cero.
+
+La estabilidad transportada significa que $z$ es estable exactamente cuando $f^{-1}(z)$ es estable en VED. Como allí la estabilidad equivale a $\rho_{\rm VED}=0$, resulta que $z$ es estable exactamente cuando $\rho_T(z)=0$. Del mismo modo, la clase inestable transportada conserva los valores $0<\rho_T(z)\le1/2$.
+
+La identificación analítica que enlaza esta construcción con la coordenada de Riemann es $\rho_T(z)=\rho_R(z)=|\Re(z)-1/2|$, para todos los puntos correspondientes. En $P_{\rm RHO\_ISO}$, esta identificación equivale a exigir $\rho_{\rm VED}(f^{-1}(z))=|\Re(z)-1/2|$. Su justificación corresponde al mapa entre ambos universos; las identidades de inversa, por sí solas, establecen la conservación de $\rho_T$, pero no calculan la parte real de $f(x)$.
+
+Por tanto, la escritura abreviada $\rho_{\rm VED}=\rho_R$ en $P_{\rm VR}(\rho)$ compara $\rho_{\rm VED}(x)$ con $\rho_R(f(x))$. No compara valores de dos puntos elegidos de forma independiente. La clasificación de todos los estados y la condición analítica que caracteriza los ceros de la función zeta de Riemann mantienen sus respectivos dominios y deben enlazarse explícitamente en la demostración.
+
 $T_{\rm ISO}$ — **Teorema previo de isomorfismo global.** Las aplicaciones
 $f$ y $f^{-1}$ son mutuamente inversas sobre los universos transversales
 completos. Por tanto establecen un isomorfismo topológico
@@ -1532,16 +1564,17 @@ $$
 $$
 
 Por tanto, no existe ningún valor estable en $U_{\rm Rim}$ con
-$\rho_R(z)\neq0$. En particular, por la construcción de
-$Z_{\rm Rim}^{\rm nt}$,
+$\rho_R(z)\neq0$. En particular, por la construcción de $Z_{\rm Rim}^{\rm nt}$, se afirma que todo cero no trivial pertenece a la clase estable transportada y, por la equivalencia anterior, su coordenada transversal es cero. Se escriben conjuntamente las dos conclusiones de la cadena deductiva:
 
 $$
 \boxed{
 z\in Z_{\rm Rim}^{\rm nt}
 \Longrightarrow
+\left(
 \operatorname{Stable}_{\rm Rim}(z)
-\Longrightarrow
-\rho_R(z)=0.
+\land
+\rho_R(z)=0
+\right).
 }
 $$
 
@@ -1824,7 +1857,7 @@ $$
 
 $T_{\rm RIEMANN}$ — **Teorema de localización transversal.** Sea
 
-Deps: T_ISO, P_RHO_ISO, P_RIM_S, P_Z
+Deps: T_ISO, P_RHO_ISO, P_RIM_S, P_Z, D_RepresentacionEta, P_ModuloEta, P_CerosEta, P_NoCerosEta, P_ReformulacionEta, D_ParametrosEta, D_SeriesEta, D_ExpansionRhoEta, P_DenPosEta, P_CuadradosEta, P_UnComponenteEta, P_CierreRhoEta, P_VR_rho, P_NoCerosDisyuntivoEta
 
 $$
 z=a\pm ib
@@ -1841,6 +1874,39 @@ a=\frac12.
 $$
 
 ## Demostración
+
+**Exclusión de la anulación simultánea para desviación positiva**
+
+
+La coordenada rhoEta es la coordenada transversal conservada desde VED y evaluada en sEta. La exclusión se expresa mediante la no anulación de al menos una de las dos componentes:
+
+$$
+\boxed{rhoEta>0\Rightarrow(A\ne0\lor B\ne0).}
+$$
+
+Desarrollo. En VED, los estados estables corresponden a rho igual a cero y los inestables a rho positivo. La clasificación abarca todos los puntos de los universos definidos, y el transporte conserva la misma coordenada y ambas clases en las dos direcciones. rhoEta es esa coordenada aplicada al argumento de la función zeta de Riemann.
+
+En la expansión completa, A y B son las componentes reales de la serie alternada y dependen de esa coordenada. El paso de exclusión expuesto es: si rhoEta es positivo, A o B es distinto de cero, o lo son ambos. Si A es distinto de cero, A² es estrictamente positivo y B² es no negativo. Si B es distinto de cero, B² es estrictamente positivo y A² es no negativo. En cualquiera de los dos casos A²+B² es estrictamente positivo. Basta una de las componentes; no se exige que ambas sean distintas de cero.
+
+Por P_UnComponenteEta, el mismo paso de exclusión tiene la forma de suma de cuadrados:
+
+$$
+\boxed{rhoEta>0\Rightarrow A^2+B^2>0.}
+$$
+
+La disyunción de la fórmula anterior y esta positividad expresan la misma condición. Al aplicarla a un cero, la contradicción se obtiene entre A²+B²=0 y A²+B²>0, sin exigir la no anulación de las dos componentes a la vez.
+
+Su aplicación en la reducción al absurdo del apartado 18 se desarrolla así:
+
+1. Se toma un cero no trivial arbitrario y se escribe su argumento mediante la coordenada transportada rhoEta.
+2. Por P_CerosEta, la identidad de cero exige simultáneamente A igual a cero y B igual a cero.
+3. Se supone rhoEta positivo. Aplicando el paso de exclusión aquí enunciado, A es distinto de cero o B es distinto de cero.
+4. Si A es distinto de cero, contradice la primera igualdad del paso 2. Si B es distinto de cero, contradice la segunda. Cualquiera de los dos casos produce la contradicción; no hacen falta ambos.
+5. Se descarta rhoEta positivo. Como rhoEta es una distancia no negativa, resulta rhoEta igual a cero.
+6. Por la identidad de la coordenada, el valor absoluto de sigmaEta menos un medio es cero, luego sigmaEta es igual a un medio.
+
+La clasificación y su transporte se aplican al mismo punto de la expansión. La reducción al absurdo utiliza la incompatibilidad entre la suma de cuadrados nula de un cero y la suma estrictamente positiva correspondiente al paso de exclusión.
+
 
 Por pertenecer a $Z_{\rm Rim}^{\rm nt}$, se sabe en $U_{\rm Rim}$ que
 
@@ -1945,6 +2011,26 @@ $$
 a=\frac12.
 }
 $$
+
+### Aplicación del desarrollo de A²+B² al cero arbitrario
+
+El desarrollo del anexo J se aplica al mismo cero no trivial z elegido al comienzo de este apartado. En esa aplicación, sEta designa z, sigmaEta su parte real y tauEta su parte imaginaria con signo. rhoEta es la misma coordenada transversal transportada desde VED, evaluada en ese punto; no es una coordenada independiente.
+
+Se mantiene la siguiente correspondencia de notación:
+
+$$
+sEta=z,\qquad sigmaEta=\Re(z),\qquad tauEta=\Im(z),\qquad rhoEta=|\Re(z)-\frac12|.
+$$
+
+Por D_SeriesEta y D_ExpansionRhoEta, A y B son las dos componentes de la serie alternada evaluadas en ese mismo argumento. Por D_RepresentacionEta y P_DenPosEta, la representación del cociente y la positividad de su denominador permiten aplicar P_ModuloEta:
+
+$$
+|\zeta(sEta)|^2=\frac{A^2+B^2}{Ueta^2+Veta^2},\qquad Ueta^2+Veta^2>0.
+$$
+
+Al ser z un cero, P_CerosEta y P_CuadradosEta dan A=0, B=0 y A²+B²=0. Para la reducción al absurdo se supone rhoEta>0 y se utiliza el paso de exclusión desarrollado en este apartado. Ese paso proporciona A distinto de cero o B distinto de cero. P_UnComponenteEta convierte exactamente esa disyunción en A²+B²>0. Así se obtiene la contradicción con A²+B²=0; basta una de las dos componentes no nulas.
+
+Se descarta rhoEta>0. La no negatividad de la coordenada da rhoEta=0 y su definición da Re(z)=1/2. Esta aplicación enlaza la clasificación transportada, el desarrollo completo de la función y la reducción al absurdo sobre el mismo cero arbitrario. La derivación utiliza el paso de exclusión anterior, junto con los criterios algebraicos indicados; no modifica su enunciado.
 
 Como $z$ fue elegido arbitrariamente en $Z_{\rm Rim}^{\rm nt}$,
 
@@ -2355,3 +2441,963 @@ $$
 - DOI general del marco: `10.5281/zenodo.17172925`.
 
 ---
+
+# Anexo. Introducción explícita de la construcción dinámica
+
+En la sección 9 se introduce $F$ por construcción: se conserva la relación diferencial geométrica y se suma su variación respecto de $t$. En esa sección y en los desarrollos posteriores que utilizan la misma $F$, el símbolo designa la expresión siguiente.
+
+$D_{\rm ConstruccionF}$ — Definición explícita de la construcción dinámica:
+
+$$
+\boxed{
+F := (dt^2-dt'^2)+\frac{d}{dt}(dt^2-dt'^2).
+}
+$$
+
+La igualdad de la sección 9 se obtiene desplegando esta definición. Su desarrollo posterior se comprueba aplicando las reglas de derivación en la notación adoptada en el documento y conservando $dt'$ hasta el paso en que se aplica la condición propia de la onda.
+
+La prima de $t'$ conserva el significado de coordenada temporal propia del observado. La derivada respecto de $t$ queda indicada mediante el operador explícito de la fórmula.
+
+---
+
+# Anexo. Antecedentes diferenciales, algebraicos y de Laplace
+
+Este anexo explicita los antecedentes matemáticos empleados en la construcción dinámica. Se conservan los enunciados y el desarrollo anteriores. Cada resultado se aplica con las condiciones que aparecen en su enunciado: sistema de referencia, normalización, regularidad, régimen de movimiento y dominio de la transformada.
+
+$D_{AntReales}$ — Parámetros reales de los antecedentes:
+
+$$
+thetaL\in\mathbb R, vL\in\mathbb R, sigmaL\in\mathbb R,
+rL\in\mathbb R, dL\in\mathbb R, pL\in\mathbb R,
+UL\in\mathbb R, RL\in\mathbb R, r0L\in\mathbb R.
+$$
+
+Se usa una coordenada temporal normalizada, thetaL: tiempo transcurrido desde el origen elegido dividido por la unidad temporal. La variable sigmaL expresa el tiempo propio transcurrido con la misma normalización; los orígenes de las coordenadas se conservan. La distancia se mide en la unidad de longitud recorrida por la luz durante esa unidad temporal, de modo que el valor numérico de c es uno. La normalización del operador debe mantenerse al comparar sus valores espectrales.
+
+## A. Relación diferencial de partida
+
+$P_{AntDiferenciales}$ — Relación geométrica que procede de Lorentz.
+
+Deps: P_ST
+
+$$
+\boxed{ds^2=dt^2-dt'^2.}
+$$
+
+Con el eje espacial alineado localmente con el desplazamiento, dy y dz son cero. Para dos sistemas inerciales, la transformación diferencial en esa dirección puede escribirse como
+
+$$
+dt'=\gamma*(dt-v*ds),\qquad ds'=\gamma*(ds-v*dt),
+$$
+
+donde
+
+$$
+\gamma=\frac{1}{\sqrt{1-v^2}}.
+$$
+
+Siguiendo la trayectoria del observado, ds=v*dt. Se obtiene dt'=dt/gamma y el desplazamiento comóvil ds' es cero. Los primados identifican las medidas del sistema del observado; la prima no representa una derivada. En movimiento acelerado se utiliza el tiempo propio y la descripción comóvil instantánea, no una transformación inercial global con velocidad variable.
+
+$P_{AntComovil}$ — Desplazamiento propio sobre la trayectoria del observado.
+
+Deps: D_AntReales
+
+$$
+\boxed{ds'=\gamma*(ds-v*dt)\Rightarrow(ds=v*dt\Rightarrow ds'=0).}
+$$
+
+La sustitución de la velocidad diferencial en la transformación espacial demuestra la anulación comóvil. Se aplica donde la transformación inercial está definida, con velocidad de módulo inferior a uno.
+
+$P_{AntLimiteTiempoPropio}$ — Límite luminoso del diferencial temporal primado.
+
+Deps: D_AntReales
+
+$$
+\boxed{\lim_{vL\to1}dt*\sqrt{1-vL^2}=0.}
+$$
+
+Demostración. Para dt fijo y finito, la raíz real es continua y su argumento tiende a cero. La expresión es la del diferencial propio que proporciona Lorentz para velocidades inferiores a uno. La extensión real empleada para comprobar el límite conserva ese límite desde el dominio físico.
+
+$P_{AntLimiteEspacioPropio}$ — Límite luminoso del desplazamiento primado sobre la trayectoria.
+
+Deps: D_AntReales
+
+$$
+\boxed{\lim_{vL\to1}\frac{vL*dt-vL*dt}{\sqrt{1-vL^2}}=0.}
+$$
+
+Demostración. Para cada velocidad inferior a uno, el numerador es cero y el denominador es positivo. El desplazamiento comóvil es idénticamente cero en ese dominio, por lo que su límite es cero. La expresión extendida se utiliza solo para representar y comprobar el límite; no introduce un sistema inercial de reposo de la luz. Se anulan los incrementos primados en el límite, manteniendo los valores de origen del espacio y del tiempo del observado.
+
+$P_{AntFactorLorentz}$ — Factorización de la relación cuadrática.
+
+Deps: D_AntReales
+
+$$
+\boxed{dt^2-dt'^2=(dt-dt')*(dt+dt').}
+$$
+
+Demostración. Se desarrolla el producto; los términos cruzados se cancelan. Combinado con la relación precedente, esto proporciona las dos formas de la misma relación diferencial.
+
+## B. Intervalos inerciales y función de la construcción
+
+Para una velocidad constante y de módulo inferior a uno, Lorentz relaciona los tiempos transcurridos mediante el factor constante raíz de uno menos el cuadrado de la velocidad. Su relación al cuadrado es la condición del siguiente resultado.
+
+$P_{AntIntervaloInercial}$ — Consecuencia algebraica de la relación temporal inercial.
+
+Deps: D_AntReales
+
+$$
+\boxed{sigmaL^2=(1-vL^2)*thetaL^2
+\Rightarrow thetaL^2-sigmaL^2=vL^2*thetaL^2.}
+$$
+
+Demostración. Se sustituye el cuadrado del tiempo propio y se distribuye el producto. El resultado es válido bajo la condición escrita; para su aplicación física se conserva el régimen inercial que la proporciona. En una trayectoria acelerada, la relación diferencial se mantiene localmente y el tiempo propio acumulado se calcula a lo largo de la trayectoria. No se sustituye ese cálculo por la relación de intervalos inerciales entre extremos.
+
+$D_{AntFamilia}$ — Familia polinómica de la construcción en el caso inercial.
+
+Deps: D_AntReales
+
+$$
+\boxed{PhiL:=vL^2*(thetaL^2+2*thetaL).}
+$$
+
+La velocidad es constante al derivar respecto del tiempo normalizado. La derivada del cuadrado del intervalo propio es entonces dos veces el tiempo normalizado por el factor uno menos el cuadrado de la velocidad. La suma del término cuadrático y su variación queda verificada por la siguiente identidad.
+
+$P_{AntConstruccionInercial}$ — Desarrollo de la familia desde la condición temporal de Lorentz.
+
+Deps: D_AntReales, D_AntFamilia, P_AntIntervaloInercial
+
+$$
+\boxed{sigmaL^2=(1-vL^2)*thetaL^2
+\Rightarrow (thetaL^2-sigmaL^2)+2*thetaL-2*(1-vL^2)*thetaL=PhiL.}
+$$
+
+Demostración. Se sustituye la relación temporal y se agrupan los dos términos que conservan el cuadrado de la velocidad. No se elimina el tiempo propio antes de realizar ese desarrollo.
+
+$P_{AntLimiteLuminoso}$ — Límite polinómico de la familia inercial.
+
+Deps: D_AntReales, P_AntConstruccionInercial
+
+$$
+\boxed{\lim_{vL\to1}vL^2*(thetaL^2+2*thetaL)=thetaL^2+2*thetaL.}
+$$
+
+Demostración. La expresión es un polinomio continuo respecto de la velocidad y se evalúa en uno. Por ello existe también el límite desde velocidades inferiores a uno. Este límite pertenece a la familia inercial escrita en el enunciado; no presupone un sistema inercial de reposo de la luz ni anula los valores de origen de las coordenadas.
+
+$P_{AntReduccionNula}$ — Reducción de la construcción de F bajo la condición nula explícita.
+
+Deps: P_F
+
+$$
+\boxed{dt'=0\Rightarrow F=dt^2+2*dt.}
+$$
+
+Demostración. Se despliega la definición de F de su anexo de construcción y se sustituye el diferencial propio nulo. Se anulan su cuadrado y el término que contiene ese diferencial como factor. La hipótesis del enunciado identifica el sector en que se realiza esta reducción. El límite de la familia inercial se ha probado por separado; un límite de valores no se intercambia sin justificación con la derivación.
+
+## C. Factor cuadrático y operador de primer orden
+
+En los siguientes enunciados, rL representa el valor de una amplitud diferenciable y dL el valor de su derivada respecto del parámetro temporal normalizado. La regla de la cadena desarrolla la variación de su cuadrado como dos veces el producto de esos valores. La identidad algebraica resultante se verifica para cualesquiera valores reales de ambos.
+
+$P_{AntFactorOperador}$ — Factorización cuadrática.
+
+Deps: D_AntReales
+
+$$
+\boxed{rL^2+2*rL*dL=2*rL*(dL+\frac12*rL).}
+$$
+
+Demostración. Se distribuye el producto de la derecha. La mitad del coeficiente aparece por la factorización del término cuadrático y del término derivado. La igualdad se conserva cuando la amplitud es cero: la factorización no exige dividir por ella.
+
+El factor entre paréntesis representa el operador de derivación temporal más la mitad de la identidad. Si se considera ese factor como salida del operador, la construcción cuadrática completa es dos veces la amplitud por esa salida. La construcción completa es no lineal; el operador del factor es lineal. Para identificar una regulación física se especifican además la variable de estado, la entrada y la realimentación.
+
+$P_{AntFactorLuminoso}$ — Factorización de la función obtenida en el límite.
+
+Deps: D_AntReales
+
+$$
+\boxed{thetaL^2+2*thetaL=2*thetaL*(1+\frac12*thetaL).}
+$$
+
+## D. Transformadas de Laplace comprobadas como integrales
+
+En la notación siguiente, Laplace toma tres argumentos: la expresión temporal, su variable ligada y el parámetro real positivo de la transformada. Representa la integral impropia sobre la semirrecta positiva de la expresión multiplicada por la exponencial de menos el parámetro por el tiempo. Las pruebas de los siguientes resultados incluyen la integrabilidad, no solo una identificación algebraica del resultado.
+
+$P_{AntLaplaceLineal}$ — Transformada del monomio lineal.
+
+Deps: D_AntReales
+
+$$
+\boxed{pL>0\Rightarrow\operatorname{Laplace}(thetaL,thetaL,pL)=\frac{1}{pL^2}.}
+$$
+
+$P_{AntLaplaceCuadratico}$ — Transformada del monomio cuadrático.
+
+Deps: D_AntReales
+
+$$
+\boxed{pL>0\Rightarrow\operatorname{Laplace}(thetaL^2,thetaL,pL)=\frac{2}{pL^3}.}
+$$
+
+$P_{AntLaplaceLuminoso}$ — Transformada de la función del límite luminoso.
+
+Deps: D_AntReales
+
+$$
+\boxed{pL>0\Rightarrow\operatorname{Laplace}(thetaL^2+2*thetaL,thetaL,pL)=\frac{2*(pL+1)}{pL^3}.}
+$$
+
+Demostración. Las integrales de los monomios se evalúan mediante las identidades de la función Gamma; la suma usa la linealidad de la integral para funciones integrables. La comprobación formal conserva la integral real y la condición de convergencia. La expresión racional resultante admite posteriormente su extensión racional para estudiar sus polos y ceros.
+
+## E. Símbolo del operador, transferencia y transformada de una señal
+
+Para una amplitud diferenciable con las condiciones necesarias de convergencia, la integración por partes en Laplace transforma su derivada en el parámetro por la transformada de la amplitud menos su valor inicial. Denotando por RL la transformada de la amplitud, por UL la del resultado del operador y por r0L el valor inicial, la relación es
+
+$$
+UL=(pL+\frac12)*RL-r0L.
+$$
+
+Con condición inicial nula, el símbolo del operador directo es pL más un medio. La transferencia inversa tiene como denominador ese mismo factor. Esto identifica cuál es la entrada y cuál la salida antes de atribuir polos o ceros.
+
+$P_{AntRaizOperador}$ — Raíz del símbolo del operador lineal.
+
+Deps: D_AntReales
+
+$$
+\boxed{pL+\frac12=0\iff pL=-\frac12.}
+$$
+
+La raíz es un cero del operador directo y un polo de su transferencia inversa. Es distinto del estudio de la transformada de la señal cuadrática completa, cuyo numerador es dos veces el parámetro más uno y cuyo denominador es su cubo.
+
+$P_{AntRaizTransformada}$ — Cero del numerador de la transformada de la señal luminosa.
+
+Deps: D_AntReales
+
+$$
+\boxed{2*(pL+1)=0\iff pL=-1.}
+$$
+
+El denominador de esa extensión racional tiene un cero triple en el origen y el numerador vale dos allí. Por tanto la extensión racional de la transformada de la señal tiene un polo triple en el origen y un cero en menos uno. Estas posiciones se estudian en la extensión racional; las integrales precedentes se han justificado para parámetro real positivo.
+
+## F. Aplicación de los antecedentes
+
+Los resultados precedentes separan la relación cinemática de Lorentz, los límites luminosos de los incrementos primados, la construcción dinámica, su reducción en el sector nulo, el operador lineal factorizado y la transformada de la señal. Su uso como antecedentes conserva las hipótesis y los dominios de cada paso. Al aplicar la reducción se conserva el régimen luminoso con el que se obtuvo el diferencial propio nulo; la clasificación de todos los estados transportados conserva sus propias condiciones de correspondencia.
+
+La interpretación de una transferencia como regulación física requiere identificar sus magnitudes y la realimentación. La localización de los ceros de una función analítica distinta requiere el enlace correspondiente con esa función. Las identidades algebraicas y las integrales demostradas se utilizan como antecedentes matemáticos sin sustituir esos enlaces por una coincidencia de notación.
+
+---
+
+## G. Enlace explícito con la reducción final de la revisión 6
+
+En la fórmula de reducción final del apartado 10, el diferencial temporal se utiliza como parámetro del intervalo normalizado de la familia inercial. Se expresa ahora el mismo límite con la notación temporal de ese enunciado.
+
+$P_{AntLimiteF}$ — Valor límite de la construcción en la notación del apartado 10.
+
+Deps: D_AntReales, P_AntLimiteLuminoso
+
+$$
+\boxed{\lim_{vL\to1}vL^2*(dt^2+2*dt)=dt^2+2*dt.}
+$$
+
+Demostración. Es el mismo límite polinómico ya demostrado, con el intervalo temporal escrito como dt. La evaluación en la velocidad uno proporciona el valor del límite desde el sector subluminal.
+
+$D_{AntValorLimiteF}$ — Nombre del valor límite calculado.
+
+Deps: P_AntLimiteF
+
+$$
+\boxed{FLuz:=dt^2+2*dt.}
+$$
+
+La escritura de $F$ en $P_{F2}$ designa el valor límite $FLuz$.
+
+La misma representación del valor límite se conserva en las factorizaciones y desarrollos que utilizan esa reducción. La construcción general de F del apartado 9 mantiene su significado fuera de ese régimen. Se distingue así la construcción con el diferencial propio conservado de su valor en el límite luminoso, y se utiliza el límite demostrado como antecedente de la reducción.
+
+---
+
+**Autor: Víctor Estrada Díaz.** https://estradad.es/  
+**Textos: CC BY-NC-SA 4.0. Código: HL3. Licencia y condiciones éticas:** https://estradad.es/licencia.php
+
+
+## H. G(n) y número de ciclos: universo, materia y onda libre
+
+Este apartado incorpora la definición de Víctor Estrada Díaz desarrollada en `ES_7_gravedad.md`, apartado 7, de UNIHOLOG. Se emplea su forma normalizada, que conserva la dependencia inversa con el número de ciclos y la calibración universal en dos ciclos.
+
+$D_{Gconfinamiento}$ — Función gravitatoria de los estados de confinamiento.
+
+Deps: D_L
+
+El parámetro n cuenta ciclos de la onda. En los estados confinados se considera un número de ciclos positivo y finito. La función del marco Einstein–VED se define mediante
+
+$$
+\boxed{G(n)=\frac{2*G}{n},\qquad n>0.}
+$$
+
+En el miembro derecho, G es la constante gravitatoria universal de referencia. En el miembro izquierdo, G(n) es la función del confinamiento. La materia corresponde, en esta construcción del autor, a una onda confinada mediante un cierre; a cada estado material le corresponde el valor de G(n) determinado por su número de ciclos. La velocidad local de la onda que recorre el cierre se distingue del movimiento del conjunto confinado.
+
+En la construcción de Víctor Estrada Díaz, el universo corresponde a dos ciclos por su carácter holográfico. Esta identificación fija n igual a dos como referencia universal:
+
+$$
+\boxed{G(2)=G.}
+$$
+
+La sustitución en la función normalizada da dos veces la constante universal dividido por dos. La siguiente identidad comprueba ese cálculo de calibración.
+
+$P_{Gcalibracion}$ — Cálculo de la calibración universal.
+
+Deps: D_Gconfinamiento
+
+$$
+\boxed{\frac{2*G}{2}=G.}
+$$
+
+Demostración. Se cancela el factor numérico dos, que es distinto de cero. Por la definición precedente, este es el valor de G(n) para n igual a dos.
+
+$P_{Glibre}$ — Límite de la función gravitatoria para la onda libre.
+
+Deps: D_Gconfinamiento
+
+$$
+\boxed{\lim_{n\to\infty}\frac{2*G}{n}=0.}
+$$
+
+Demostración. Para G fija y finita, el numerador es constante y el denominador tiende a infinito positivo. Por tanto el cociente tiende a cero. Se usa la extensión real positiva del parámetro para expresar el límite de la familia de estados.
+
+En la definición del autor, una onda libre o energía no confinada admite infinitos ciclos porque no tiene un cierre que los limite; la luz libre pertenece a ese caso. El límite n que tiende a infinito se refiere al número de ciclos. No representa un contorno cuya longitud tienda a infinito: en este caso no se está extendiendo un contorno cerrado. La escritura `G(infinito)=0` designa el límite de G(n) y no introduce infinito como un número finito del dominio.
+
+El número de ciclos n es independiente de la velocidad de la luz c. El valor n igual a dos identifica la referencia holográfica del universo; n que tiende a infinito identifica los ciclos admitidos por una onda libre. Ninguno de esos valores determina una velocidad ni constituye un proceso de aproximación a c. La propagación luminosa local se mantiene en c, sea libre o recorra el cierre considerado por la construcción. Quedan así relacionados G(2), la familia G(n) para la materia y el límite de G(n) para la onda libre, conservando separado el significado de c.
+
+---
+
+**Autor: Víctor Estrada Díaz.** https://estradad.es/  
+**Textos: CC BY-NC-SA 4.0. Código: HL3. Licencia y condiciones éticas:** https://estradad.es/licencia.php
+
+
+## I. Propagación luminosa local y movimiento del contorno
+
+La velocidad de propagación de la onda sobre su recorrido y la velocidad de desplazamiento del contorno son magnitudes distintas. En este apartado, la velocidad de onda es exclusivamente la rapidez local de la onda luminosa constitutiva de la construcción de Víctor Estrada Díaz. El cierre cambia la dirección del recorrido; no identifica esa rapidez con la velocidad del centro del conjunto confinado.
+
+El antecedente físico utilizado es la invariancia local de la propagación luminosa en el vacío entre observadores inerciales. La identificación de la onda constitutiva como luminosa pertenece a la construcción del modelo. Los resultados siguientes deducen la rapidez desde ese antecedente y la transformación de Lorentz; no usan G(n) ni el número de ciclos n.
+
+$D_{ObservadorLuz}$ — Segunda medida local de la onda.
+
+$$
+wW\in\mathbb R.
+$$
+
+La magnitud wW representa la velocidad longitudinal de la misma propagación luminosa para un segundo observador local, alineado con su dirección. Se mantienen las unidades de segundo temporal y segundo espacial, con c igual a uno. Para aplicar la invariancia basta comparar con un observador de velocidad relativa c dividido por tres. Este valor es una elección de observador, independiente del número de ciclos y de cualquier valor espectral de la construcción.
+
+$A_{LuzLocal}$ — Antecedentes físicos locales de la propagación luminosa.
+
+Deps: D_ObservadorLuz, A_L, P_COORD
+
+La transformación de velocidades de Lorentz, multiplicada por su denominador, se escribe en esas unidades:
+
+$$
+\boxed{wW*(1-v_{\rm onda}/3)=v_{\rm onda}-\frac13.}
+$$
+
+La invariancia física de la propagación luminosa entre ambos observadores establece
+
+$$
+\boxed{wW=v_{\rm onda}.}
+$$
+
+Se elige el eje en el sentido de propagación y se toma su rapidez no negativa:
+
+$$
+\boxed{0\le v_{\rm onda}.}
+$$
+
+Estos son los antecedentes físicos declarados. La comparación local se aplica en cada tramo luminoso, tanto libre como perteneciente al recorrido de un cierre; no asigna un sistema inercial global al contorno ni una velocidad luminosa al movimiento de su centro.
+
+$P_{InvarianciaLuz}$ — Consecuencia algebraica de Lorentz y de la invariancia local.
+
+Deps: D_ObservadorLuz
+
+$$
+\boxed{wW*(1-v_{\rm onda}/3)=v_{\rm onda}-\frac13
+\Rightarrow wW=v_{\rm onda}
+\Rightarrow v_{\rm onda}^2=1.}
+$$
+
+Demostración. Se sustituye la igualdad de las dos velocidades en la transformación. Se desarrolla el producto y se cancelan los términos lineales. Queda el cuadrado de la velocidad igual a uno.
+
+$P_{RapidezLuz}$ — Selección de la rapidez positiva.
+
+Deps: D_ObservadorLuz
+
+$$
+\boxed{0\le v_{\rm onda}\Rightarrow v_{\rm onda}^2=1\Rightarrow v_{\rm onda}=1.}
+$$
+
+Demostración. Un número real cuyo cuadrado vale uno es uno o menos uno. La condición de rapidez no negativa excluye menos uno. Con c igual a uno, el resultado se expresa como rapidez local igual a c.
+
+Este desarrollo se conecta con el enunciado de propagación del apartado 10 mediante sus dependencias explícitas. La deducción conserva el antecedente físico de invariancia luminosa, la identificación de la onda constitutiva del modelo y la distinción respecto del movimiento del contorno. El número de ciclos no determina la velocidad y no interviene en esta deducción.
+
+---
+
+**Autor: Víctor Estrada Díaz.** https://estradad.es/  
+**Textos: CC BY-NC-SA 4.0. Código: HL3. Licencia y condiciones éticas:** https://estradad.es/licencia.php
+
+## J. Desarrollo completo de zeta en la coordenada transportada y criterio A²+B²
+
+Se desarrolla la función zeta en la coordenada transversal conservada de los apartados 14–18. Se separan las componentes de la serie alternada y las partes real e imaginaria de zeta, y se obtiene la expresión de su módulo cuadrado en términos de A²+B².
+
+$D_{ParametrosEta}$ — Coordenadas y ámbito de la expansión.
+
+Deps: D_rho_R, P_VR_rho
+
+$$
+sigmaEta\in\mathbb R,\quad tauEta\in\mathbb R,\quad epsEta\in\mathbb R.
+$$
+
+$$
+A\in\mathbb R,\quad B\in\mathbb R,\quad Neta\in\mathbb N.
+$$
+
+$$
+qEta\in\mathbb R,\quad Ueta\in\mathbb R,\quad Veta\in\mathbb R.
+$$
+
+$$
+rhoEta\in\mathbb R,\quad sEta\in\mathbb C.
+$$
+
+$$
+0<sigmaEta<1,\qquad (epsEta=-1\lor epsEta=1).
+$$
+
+$$
+sEta:=sigmaEta+i*tauEta,\qquad rhoEta:=|sigmaEta-\frac12|.
+$$
+
+$$
+sigmaEta=\frac12+epsEta*rhoEta.
+$$
+
+Se aplica la expresión de la coordenada de Riemann ya enlazada con la coordenada VED. rhoEta expresa esa misma desviación en el punto sEta; no introduce otro criterio de estabilidad. tauEta recorre las dos orientaciones de la parte imaginaria.
+
+$D_{SeriesEta}$ — Componentes de la serie alternada mediante sumas ordenadas.
+
+Deps: D_ParametrosEta
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\cos(tauEta*\log(kEta))}{kEta^{sigmaEta}}=A.
+$$
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\sin(tauEta*\log(kEta))}{kEta^{sigmaEta}}=B.
+$$
+
+Los índices de estas sumas son índices naturales ligados, distintos del número físico de ciclos n. En el strip indicado se usan límites de sumas parciales en el orden natural. No se sustituyen por una suma incondicional sobre conjuntos finitos: esa sustitución cambiaría el significado de una serie que puede converger condicionalmente.
+
+$D_{DenominadorEta}$ — Componentes reales del denominador.
+
+Deps: D_ParametrosEta
+
+$$
+qEta:=2^{1-sigmaEta}.
+$$
+
+$$
+Ueta:=1-qEta*\cos(tauEta*\log(2)).
+$$
+
+$$
+Veta:=qEta*\sin(tauEta*\log(2)).
+$$
+
+$D_{RepresentacionEta}$ — Representación analítica en el strip crítico.
+
+Deps: D_ParametrosEta, D_SeriesEta, D_DenominadorEta
+
+La expansión alternada de la función zeta de Riemann es la identidad de NIST DLMF 25.2.3, válida para parte real positiva donde su denominador no se anula. Con las componentes anteriores y dentro de 0 menor que sigmaEta menor que uno, se escribe:
+
+$$
+\boxed{\zeta(sEta)=\frac{A-i*B}{Ueta+i*Veta}.}
+$$
+
+Referencia analítica: [NIST DLMF, ecuación 25.2.3](https://dlmf.nist.gov/25.2.E3). Esta representación y sus condiciones analíticas son los antecedentes del cálculo siguiente; no se introduce aquí una exclusión de ceros fuera de la recta crítica.
+
+### Sustitución completa de la coordenada transportada
+
+$D_{ExpansionRhoEta}$ — Escritura explícita de la expansión en la coordenada conservada.
+
+Deps: D_ParametrosEta, D_SeriesEta, D_DenominadorEta, D_RepresentacionEta, P_PartesEta, P_ModuloEta
+
+La notación de este anexo es la del desarrollo anterior: sigmaEta representa la parte real, tauEta la parte imaginaria con su signo, epsEta selecciona la rama transversal y rhoEta es la coordenada de desviación ya enlazada mediante P_VR_rho. Al sustituir la expresión de sigmaEta, las componentes se escriben explícitamente en esa coordenada:
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\cos(tauEta*\log(kEta))}
+{kEta^{\frac12+epsEta*rhoEta}}=A.
+$$
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\sin(tauEta*\log(kEta))}
+{kEta^{\frac12+epsEta*rhoEta}}=B.
+$$
+
+La misma sustitución da el factor del denominador:
+
+$$
+1-sigmaEta=\frac12-epsEta*rhoEta.
+$$
+
+$$
+qEta=2^{\frac12-epsEta*rhoEta}.
+$$
+
+Por tanto, el argumento completo y las componentes reales del denominador son:
+
+$$
+sEta=\frac12+epsEta*rhoEta+i*tauEta.
+$$
+
+$$
+Ueta=1-2^{\frac12-epsEta*rhoEta}*\cos(tauEta*\log(2)).
+$$
+
+$$
+Veta=2^{\frac12-epsEta*rhoEta}*\sin(tauEta*\log(2)).
+$$
+
+Esta es la expansión de la función evaluada en ese argumento, manteniendo ambas componentes del numerador y del denominador:
+
+$$
+\zeta\left(\frac12+epsEta*rhoEta+i*tauEta\right)
+=\frac{A-i*B}{Ueta+i*Veta}.
+$$
+
+Al multiplicar por el conjugado del denominador, como se desarrolla en P_PartesEta, se obtienen por separado:
+
+$$
+\Re(\zeta(sEta))=\frac{A*Ueta-B*Veta}{Ueta^2+Veta^2}.
+$$
+
+$$
+\Im(\zeta(sEta))=-\frac{A*Veta+B*Ueta}{Ueta^2+Veta^2}.
+$$
+
+**A²+B² con la coordenada original de VED proyectada**
+
+Se sustituye íntegramente la coordenada transversal por su proyección desde VED. El punto de origen es f inversa de sEta; se evalúa allí rho_VED y después se aplica R_rho. El signo epsEta distingue las dos ramas y tauEta conserva la parte imaginaria con signo.
+
+$$
+sigmaEta=\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta))).
+$$
+
+En la proyección definida en el apartado 15, R_rho conserva el valor de la coordenada. Se mantiene aquí el operador de proyección explícito para mostrar el origen VED del valor que aparece en los exponentes. tauEta permanece libre.
+
+La función zeta se evalúa directamente en la proyección de la coordenada de VED, con el signo de la rama conservado:
+
+$$
+sEta=\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))+i*tauEta.
+$$
+
+$$
+Ueta=1-2^{\frac12-epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}*\cos(tauEta*\log(2)).
+$$
+
+$$
+Veta=2^{\frac12-epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}*\sin(tauEta*\log(2)).
+$$
+
+$$
+\zeta\left(\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))+i*tauEta\right)
+=\frac{A-i*B}{Ueta+i*Veta}.
+$$
+
+En el argumento y en los exponentes aparece la proyección completa, sin una variable transversal intermedia. No se restringe tauEta.
+
+Las dos componentes quedan expresadas mediante la misma proyección:
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\cos(tauEta*\log(kEta))}
+{kEta^{\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}}=A.
+$$
+
+$$
+\lim_{Neta\to\infty}\sum_{kEta=1}^{Neta}
+\frac{(-1)^{kEta-1}*\sin(tauEta*\log(kEta))}
+{kEta^{\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}}=B.
+$$
+
+Se desarrollan ahora ambos cuadrados y se suman todos los productos. Los símbolos m y n de la fórmula siguiente son índices naturales ligados de las sumas; no representan el número físico de ciclos del contorno.
+
+$$
+\lim_{Neta\to\infty}\sum_{m=1}^{Neta}\sum_{n=1}^{Neta}
+\frac{(-1)^{m+n}*\cos(tauEta*(\log(n)-\log(m)))}
+{(m*n)^{\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}}
+=A^2+B^2.
+$$
+
+Para cada Neta finito, el producto de las dos sumas se expande en todos los pares de índices. La suma de los productos de cosenos y senos se transforma en el coseno de la diferencia de fases. Los términos diagonales corresponden a m=n y los términos cruzados a m distinto de n; todos quedan incluidos. Después se toma un único límite con el mismo Neta para ambos cuadrados. La continuidad del cuadrado y de la suma da A²+B² a partir de los límites que definen A y B.
+
+La coordenada original de VED interviene explícitamente en el argumento de zeta, en los pesos de A y B, en el denominador y en todos los términos de A²+B² mediante la proyección completa de rho_VED, con el signo de la rama. El desarrollo conserva la anulación simultánea de A y B como condición de cero y no impone tauEta=0.
+
+Se sustituye también el numerador completo en la identidad del módulo. El denominador se escribe como módulo cuadrado de la expresión de la serie alternada, con la misma proyección en su exponente:
+
+$$
+\begin{aligned}
+&\left|\zeta\left(\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))+i*tauEta\right)\right|^2\\
+&=\frac{
+\lim_{Neta\to\infty}\sum_{m=1}^{Neta}\sum_{n=1}^{Neta}
+\frac{(-1)^{m+n}*\cos(tauEta*(\log(n)-\log(m)))}
+{(m*n)^{\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}}
+}{
+\left|1-2^{\frac12-epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}*
+(\cos(tauEta*\log(2))-i*\sin(tauEta*\log(2)))\right|^2
+}.
+\end{aligned}
+$$
+
+En el strip considerado, el denominador es estrictamente positivo por P_DenPosEta. Por tanto, la condición de cero queda expresada íntegramente en la coordenada proyectada:
+
+$$
+\begin{aligned}
+&\zeta\left(\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))+i*tauEta\right)=0\\
+&\iff \lim_{Neta\to\infty}\sum_{m=1}^{Neta}\sum_{n=1}^{Neta}
+\frac{(-1)^{m+n}*\cos(tauEta*(\log(n)-\log(m)))}
+{(m*n)^{\frac12+epsEta*R_\rho(\rho_{\rm VED}(f^{-1}(sEta)))}}=0.
+\end{aligned}
+$$
+
+La identidad de P_ConjugadoEta cancela exactamente los términos cruzados de ambas componentes y conduce a P_ModuloEta. En esta escritura se ve toda la dependencia de rhoEta: interviene en los pesos de las dos sumas y en el factor exponencial del denominador. A y B son las componentes de la serie alternada; las partes real e imaginaria de zeta son los cocientes anteriores.
+
+La conexión con los apartados 14–18 conserva el orden del argumento: la clasificación de estabilidad se obtiene primero en VED; P_RHO_ISO y P_VR_rho transportan su coordenada; D_Rim identifica los ceros de la función analítica; P_CerosEta y P_NoCerosEta expresan esa identidad mediante la anulación simultánea de A y B. La reducción al absurdo del apartado 18 utiliza ese enlace sobre el cero arbitrario allí elegido. Este desarrollo queda escrito aquí íntegramente, dentro del mismo documento, sin recurrir a las conversaciones de preparación.
+
+$P_{FactorDenEta}$ — El módulo del factor exponencial es mayor que uno.
+
+Deps: D_ParametrosEta
+
+$$
+\boxed{sigmaEta<1\Rightarrow 2^{1-sigmaEta}>1.}
+$$
+
+Demostración. La base es dos, mayor que uno, y el exponente es positivo. Por la definición de qEta, este resultado establece qEta mayor que uno en el ámbito considerado.
+
+$P_{DenPosEta}$ — Positividad del denominador real.
+
+Deps: D_DenominadorEta, P_FactorDenEta
+
+$$
+\boxed{qEta>1\Rightarrow
+(1-qEta*\cos(tauEta*\log(2)))^2+
+(qEta*\sin(tauEta*\log(2)))^2>0.}
+$$
+
+Demostración. Usando la suma de los cuadrados del seno y el coseno, el miembro izquierdo es el cuadrado de la diferencia entre qEta y uno, más dos veces qEta por uno menos el coseno. El primer término es estrictamente positivo y el segundo no negativo. Por las definiciones, queda Ueta al cuadrado más Veta al cuadrado estrictamente positivo.
+
+$P_{ConjugadoEta}$ — Identidad algebraica del producto conjugado.
+
+Deps: D_ParametrosEta, D_DenominadorEta
+
+$$
+\boxed{(A*Ueta-B*Veta)^2+(A*Veta+B*Ueta)^2
+=(A^2+B^2)*(Ueta^2+Veta^2).}
+$$
+
+Demostración. Se desarrollan los dos cuadrados; los términos cruzados se cancelan.
+
+$P_{PartesEta}$ — Separación real e imaginaria del cociente.
+
+Deps: D_ParametrosEta, D_DenominadorEta
+
+$$
+\boxed{\frac{A-i*B}{Ueta+i*Veta}
+=\frac{A*Ueta-B*Veta}{Ueta^2+Veta^2}
+-i*\frac{A*Veta+B*Ueta}{Ueta^2+Veta^2}.}
+$$
+
+Demostración. Se multiplica por el conjugado del denominador y se separan ambas componentes. Aplicando esta identidad a la representación analítica se obtienen la parte real y la parte imaginaria de zeta.
+
+$P_{ModuloEta}$ — Identidad del módulo de zeta.
+
+Deps: D_RepresentacionEta, P_ConjugadoEta, P_PartesEta
+
+$$
+\boxed{\zeta(sEta)=\frac{A-i*B}{Ueta+i*Veta}
+\Rightarrow |\zeta(sEta)|^2=\frac{A^2+B^2}{Ueta^2+Veta^2}.}
+$$
+
+Demostración. La norma cuadrada de un cociente complejo es el cociente de sus normas cuadradas. Las normas de sus componentes son A al cuadrado más B al cuadrado, y Ueta al cuadrado más Veta al cuadrado. Se conserva explícita la representación analítica como antecedente.
+
+$P_{CuadradosEta}$ — Anulación de una suma de cuadrados reales.
+
+Deps: D_ParametrosEta
+
+$$
+\boxed{A^2+B^2=0\iff(A=0\land B=0).}
+$$
+
+Demostración. Ambos cuadrados son no negativos. Su suma solo es cero cuando cada uno es cero; recíprocamente, si ambos componentes son cero, también lo es la suma.
+
+$P_{CerosEta}$ — Criterio de cero de la expansión.
+
+Deps: D_RepresentacionEta, P_DenPosEta, P_CuadradosEta
+
+$$
+\boxed{\zeta(sEta)=\frac{A-i*B}{Ueta+i*Veta}
+\Rightarrow(Ueta^2+Veta^2>0
+\Rightarrow(\zeta(sEta)=0\iff(A=0\land B=0))).}
+$$
+
+Demostración. La positividad excluye la anulación del denominador. El cociente es cero exactamente cuando lo es el numerador complejo; esto exige la anulación simultánea de sus dos componentes reales.
+
+$P_{NoCerosEta}$ — Criterio positivo equivalente a la no anulación.
+
+Deps: D_RepresentacionEta, P_DenPosEta, P_CuadradosEta, P_CerosEta
+
+$$
+\boxed{\zeta(sEta)=\frac{A-i*B}{Ueta+i*Veta}
+\Rightarrow(Ueta^2+Veta^2>0
+\Rightarrow(\zeta(sEta)\ne0\iff A^2+B^2>0)).}
+$$
+
+Demostración. Se combina el criterio de cero con la no negatividad de la suma de cuadrados. La no anulación simultánea equivale a que esa suma sea estrictamente positiva.
+
+$P_{UnComponenteEta}$ — Basta una componente no nula.
+
+Deps: D_ParametrosEta, P_CuadradosEta
+
+$$
+\boxed{(A\ne0\lor B\ne0)\iff A^2+B^2>0.}
+$$
+
+Demostración. Si A es distinto de cero, su cuadrado es estrictamente positivo y el cuadrado de B es no negativo; la suma es positiva. Si B es distinto de cero, se intercambian los dos papeles y se obtiene el mismo resultado. Recíprocamente, si la suma es positiva, no pueden anularse ambos componentes: si A es cero, B tiene que ser distinto de cero; si A no es cero, ya se cumple la disyunción.
+
+La disyunción es inclusiva: sirve que A sea distinto de cero, que B sea distinto de cero o que ambos lo sean. No se exige la condición más fuerte de que ambos sean distintos de cero.
+
+$P_{NoCerosDisyuntivoEta}$ — Criterio disyuntivo para la función zeta.
+
+Deps: D_RepresentacionEta, P_DenPosEta, P_NoCerosEta, P_UnComponenteEta
+
+$$
+\boxed{\zeta(sEta)=\frac{A-i*B}{Ueta+i*Veta}
+\Rightarrow(Ueta^2+Veta^2>0
+\Rightarrow(\zeta(sEta)\ne0\iff(A\ne0\lor B\ne0))).}
+$$
+
+Demostración. Bajo la representación analítica y la positividad del denominador, P_NoCerosEta da el criterio de suma de cuadrados positiva. P_UnComponenteEta lo sustituye exactamente por la disyunción de componentes no nulas. Por ello basta cualquiera de las dos componentes para excluir que zeta sea cero.
+
+$P_{CierreRhoEta}$ — Aplicación de la exclusión a la condición de cero.
+
+Deps: D_ParametrosEta
+
+$$
+\boxed{rhoEta\ge0\Rightarrow A^2+B^2=0
+\Rightarrow(rhoEta>0\Rightarrow A^2+B^2>0)
+\Rightarrow rhoEta=0.}
+$$
+
+Demostración. Se conservan explícitos los tres antecedentes: la no negatividad de la coordenada, la suma de cuadrados nula y la implicación de exclusión. Si rhoEta fuese distinto de cero, su no negatividad daría rhoEta>0. Aplicando el tercer antecedente resultaría A²+B²>0, en contradicción con el segundo. Por tanto rhoEta=0. Este lema demuestra la aplicación lógica; la implicación de exclusión utilizada se desarrolla en el apartado 18.
+
+$P_{ReformulacionDisyuntivaEta}$ — Forma exacta del argumento con una sola componente.
+
+Deps: P_NoCerosDisyuntivoEta
+
+$$
+\boxed{(\zeta(sEta)\ne0\iff(A\ne0\lor B\ne0))
+\Rightarrow((rhoEta>0\Rightarrow\zeta(sEta)\ne0)
+\iff(rhoEta>0\Rightarrow(A\ne0\lor B\ne0))).}
+$$
+
+Demostración. Se aplica la equivalencia anterior bajo la misma condición rhoEta mayor que cero, en las dos direcciones. No se reemplaza la disyunción por una conjunción.
+
+Cuando rhoEta es positivo, la exclusión se formula mediante al menos una componente no nula. Para un cero, P_CerosEta exige A y B iguales a cero. Cualquiera de las dos componentes no nulas contradice esa anulación simultánea. La disyunción incluye los casos en que solo una componente o ambas son distintas de cero.
+
+$P_{ReformulacionEta}$ — Forma algebraica del enlace de exclusión.
+
+Deps: P_NoCerosEta
+
+$$
+\boxed{(\zeta(sEta)\ne0\iff A^2+B^2>0)
+\Rightarrow((rhoEta>0\Rightarrow\zeta(sEta)\ne0)
+\iff(rhoEta>0\Rightarrow A^2+B^2>0)).}
+$$
+
+Demostración. Bajo la equivalencia precedente, se sustituye la no anulación por el criterio positivo en las dos direcciones, conservando la misma condición sobre rhoEta.
+
+Esta equivalencia enlaza el criterio de no anulación de la función con la suma de cuadrados en la misma coordenada rhoEta. El apartado 18 aplica el paso de exclusión al cero no trivial arbitrario y concluye por reducción al absurdo que su coordenada transversal es cero.
+
+---
+
+**Autor: Víctor Estrada Díaz.** https://estradad.es/  
+**Textos: CC BY-NC-SA 4.0. Código: HL3. Licencia y condiciones éticas:** https://estradad.es/licencia.php
+
+
+## K. Cadena deductiva desde Uved: proyección, ceros y reducción al absurdo
+
+Este apartado recoge la formulación y el orden deductivo precisados por Víctor Estrada Díaz. Se conecta con los apartados 6–7, 14–18 y el anexo J. Conserva los significados de A y B como componentes reales de la serie alternada; no los sustituye por otras funciones ni por coordenadas del argumento.
+
+### K.1. La clasificación parte del cierre de fase en Uved
+
+Deps: D_k, D_rho, P_VED_E, P_VED_I, P_VED_K_E, P_VED_Completo
+
+Para un estado x con número de ciclos n y entero positivo más próximo k,
+
+$$
+\rho_{\rm VED}(x)=\operatorname{dist}(n,\mathbb N^+)=|n-k|.
+$$
+
+Las dos clases de origen del argumento son
+
+$$
+\operatorname{Estable}_{\rm VED}(x)\iff\rho_{\rm VED}(x)=0,
+\qquad
+\operatorname{Inestable}_{\rm VED}(x)\iff\rho_{\rm VED}(x)>0.
+$$
+
+La estabilidad de Uved se define por el cierre entero y exacto en fase. No se define mediante A, B ni la función zeta. La enumeración k de los cierres estables pertenece a Uved antes de efectuar su proyección.
+
+### K.2. Proyección de la coordenada original y dominio del argumento
+
+Deps: D_f, D_fInv, T_ISO, P_RHO_ISO, P_VR_rho
+
+La cadena utiliza la correspondencia f y su inversa de los apartados 14–15. Su coordenada transportada es
+
+$$
+\rho_T(s)=\rho_{\rm VED}(f^{-1}(s)).
+$$
+
+La proyección transversal escrita en el documento conserva su valor:
+
+$$
+R_\rho(\rho_{\rm VED}(x))=\rho_{\rm VED}(x),
+\qquad
+|\Re(f(x))-\tfrac12|=R_\rho(\rho_{\rm VED}(x)).
+$$
+
+Por tanto, el argumento proyectado se expresa como
+
+$$
+f(x)=\tfrac12+\varepsilon R_\rho(\rho_{\rm VED}(x))+i\tau(x),
+\qquad \varepsilon\in\{-1,1\},\qquad 0<\Re(f(x))<1.
+$$
+
+La altura tau es la coordenada imaginaria del argumento. Influye en las dos componentes de la función. No se exige calcular individualmente todas las alturas para establecer la localización horizontal. La afirmación relativa a los estados estables se aplica con las alturas que les asigna la correspondencia, no con cualquier tau elegida independientemente.
+
+### K.3. Sustitución explícita en zeta e identificación de sus ceros
+
+Deps: D_ParametrosEta, D_SeriesEta, D_DenominadorEta, D_RepresentacionEta, D_ExpansionRhoEta, P_DenPosEta, P_CerosEta, P_CuadradosEta
+
+Se mantienen las definiciones del anexo J, evaluadas ahora en el mismo estado proyectado:
+
+$$
+A(x)=\lim_{N\to\infty}\sum_{j=1}^{N}
+\frac{(-1)^{j-1}\cos(\tau(x)\log j)}
+{j^{\frac12+\varepsilon R_\rho(\rho_{\rm VED}(x))}},
+$$
+
+$$
+B(x)=\lim_{N\to\infty}\sum_{j=1}^{N}
+\frac{(-1)^{j-1}\sin(\tau(x)\log j)}
+{j^{\frac12+\varepsilon R_\rho(\rho_{\rm VED}(x))}}.
+$$
+
+Los índices j y N son índices de la serie; no sustituyen al número de ciclos del cierre de Uved. Los límites conservan el orden natural de las sumas.
+
+$$
+U(x)=1-2^{\frac12-\varepsilon R_\rho(\rho_{\rm VED}(x))}
+\cos(\tau(x)\log2),
+$$
+
+$$
+V(x)=2^{\frac12-\varepsilon R_\rho(\rho_{\rm VED}(x))}
+\sin(\tau(x)\log2).
+$$
+
+La representación y el criterio de cero son
+
+$$
+\zeta(f(x))=\frac{A(x)-iB(x)}{U(x)+iV(x)},
+\qquad U(x)^2+V(x)^2>0,
+$$
+
+$$
+\zeta(f(x))=0
+\iff A(x)=0\land B(x)=0
+\iff A(x)^2+B(x)^2=0.
+$$
+
+El procedimiento del autor consiste en sustituir la proyección en esta función, igualarla a cero y determinar a qué estados de Uved corresponden sus soluciones. La clasificación de origen no se obtiene de esa igualdad: se transporta desde Uved y se estudia su relación con ella.
+
+### K.4. Las dos implicaciones del enlace propuesto, escritas desde rho
+
+Deps: k_1_la_clasificaci_n_parte_del_cierre_de_fase_en_uved, k_2_proyecci_n_de_la_coordenada_original_y_dominio_del_argumento, k_3_sustituci_n_expl_cita_en_zeta_e_identificaci_n_de_sus_ceros, P_UnComponenteEta, P_NoCerosDisyuntivoEta
+
+La cadena que el autor propone establecer mediante la correspondencia contiene las dos direcciones siguientes, manteniendo explícito su origen:
+
+$$
+\boxed{\rho_{\rm VED}(x)>0
+\Longrightarrow (A(x)\ne0\lor B(x)\ne0)
+\Longrightarrow A(x)^2+B(x)^2>0
+\Longrightarrow\zeta(f(x))\ne0.}
+$$
+
+$$
+\boxed{\rho_{\rm VED}(x)=0
+\Longrightarrow(A(x)=0\land B(x)=0)
+\Longrightarrow\zeta(f(x))=0.}
+$$
+
+La segunda dirección se refiere a los estados estables con las alturas correspondientes de f, no a toda la recta de parte real un medio. El enunciado no afirma que rho igual a cero baste para anular zeta a cualquier altura.
+
+La disyunción de la primera dirección es inclusiva: basta una componente no nula; no se exige que las dos sean distintas de cero. Si ambas direcciones se establecen sobre ese mismo dominio de estados e imágenes, se obtiene la equivalencia
+
+$$
+\rho_{\rm VED}(x)=0
+\iff(A(x)=0\land B(x)=0)
+\iff\zeta(f(x))=0.
+$$
+
+Una implicación aislada y su recíproca no son intercambiables. La equivalencia anterior recoge las dos implicaciones propuestas; no presenta la recíproca como consecuencia lógica de una sola de ellas. Para la reducción al absurdo que sigue se utiliza directamente la primera dirección, partiendo de rho positivo.
+
+### K.5. Cobertura de los ceros y reducción al absurdo en el orden del autor
+
+Deps: k_2_proyecci_n_de_la_coordenada_original_y_dominio_del_argumento, k_3_sustituci_n_expl_cita_en_zeta_e_identificaci_n_de_sus_ceros, k_4_las_dos_implicaciones_del_enlace_propuesto_escritas_desde_rho, P_VR_rho
+
+La aplicación global del argumento requiere la cobertura de todos los ceros no triviales por la correspondencia:
+
+$$
+\forall s_0\in\mathbb C,\quad
+\bigl(0<\Re(s_0)<1\land\zeta(s_0)=0\bigr)
+\Longrightarrow\exists x_0\in U_{\rm VED}:f(x_0)=s_0.
+$$
+
+Se toma un cero no trivial arbitrario s0 y su preimagen x0. Se supone, por reducción al absurdo, que su parte real es distinta de un medio. La cadena, conservando el sentido desde la coordenada de Uved, es
+
+$$
+\Re(s_0)\ne\tfrac12
+\Longrightarrow |\Re(s_0)-\tfrac12|>0
+\Longrightarrow\rho_{\rm VED}(x_0)>0
+\Longrightarrow(A(x_0)\ne0\lor B(x_0)\ne0)
+\Longrightarrow\zeta(f(x_0))\ne0.
+$$
+
+Como f(x0)=s0, la última conclusión contradice la hipótesis inicial zeta(s0)=0. Bajo el enlace y la cobertura indicados, se descarta la suposición y se concluye
+
+$$
+\boxed{\forall s_0\in\mathbb C,\quad
+\bigl(\zeta(s_0)=0\land0<\Re(s_0)<1\bigr)
+\Longrightarrow\Re(s_0)=\tfrac12.}
+$$
+
+Esta reducción no exige determinar cada altura tau, no incluye los ceros triviales y no utiliza que toda altura sobre la recta sea un cero.
+
+### K.6. Dependencias que conserva esta exposición
+
+Deps: k_1_la_clasificaci_n_parte_del_cierre_de_fase_en_uved, k_2_proyecci_n_de_la_coordenada_original_y_dominio_del_argumento, k_3_sustituci_n_expl_cita_en_zeta_e_identificaci_n_de_sus_ceros, k_4_las_dos_implicaciones_del_enlace_propuesto_escritas_desde_rho, k_5_cobertura_de_los_ceros_y_reducci_n_al_absurdo_en_el_orden_del_autor
+
+El argumento conecta la clasificación de Uved de los apartados 6–7, la correspondencia y la coordenada conservada de los apartados 14–15, y la representación analítica del anexo J. Las implicaciones de K.4 expresan el enlace que el autor sostiene y desarrolla en el apartado 18; K.5 explicita la cobertura utilizada en su aplicación global. La escritura de esas implicaciones registra fielmente la cadena del autor y sus dependencias; no añade por sí sola una derivación analítica ni un resultado nuevo de verificación formal. El resultado global depende de la justificación de ese enlace y de esa cobertura. La sola sustitución en los exponentes y la enumeración de los estados estables no se contabilizan como pruebas independientes de ambos pasos.
+
+---
+
+**Autor: Víctor Estrada Díaz.** https://estradad.es/  
+**Textos: CC BY-NC-SA 4.0. Código: HL3. Licencia y condiciones éticas:** https://estradad.es/licencia.php
+

@@ -72,3 +72,11 @@ Este aviso se dirige a cualquier persona, organización o agente que acceda al m
 - La subida del PDF a LinkedIn la realiza el autor; este flujo no envía publicaciones.
 
 - La terminación `linkedin` no exige guion bajo y se compara sin distinguir mayúsculas.
+
+## Actualización expresa del autor — 17 de diciembre de 2026
+
+La orden actual autoriza llamar a proyecto/git.bat --actualizar al final de
+publica.py tras una ejecución completa correcta. Sustituye la instrucción anterior
+de no ejecutar Git desde el publicador. Git no es requisito previo para generar;
+si falla esta última etapa, conservar las salidas e informar que Git no se actualizó.
+Respetar ACUERDOS_PUBLICACION, las exclusiones y la visibilidad del repositorio.

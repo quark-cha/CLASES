@@ -1,0 +1,79 @@
+VED-HL3-NC 1.0 — HL3 CON CONDICIÓN ADICIONAL NO COMERCIAL
+Identificador propio: LicenseRef-VED-HL3-NC-1.0
+Fecha de esta declaración: 18 de diciembre de 2026
+Autor y titular del material original: Víctor Estrada Díaz
+Obra: https://estradad.es/
+Condiciones: https://estradad.es/licencia.php
+
+1. NATURALEZA Y BASE ÉTICA
+Esta es una adaptación propia del autor, no el texto estándar de HL3 ni una
+licencia oficial de sus redactores. Incorpora por referencia las condiciones
+de la Hippocratic License 3.0 disponibles en:
+https://firstdonoharm.dev/version/3/0/full.html
+La condición adicional del apartado 3 limita expresamente las concesiones de
+uso y explotación comercial. No debe identificarse esta adaptación como HL3
+estándar sin mencionar la condición no comercial.
+
+2. AUTORÍA Y PERMISOS NO COMERCIALES
+En las nuevas concesiones identificadas con esta licencia, el autor permite
+usar, estudiar, copiar, modificar y distribuir su código original con fines
+no comerciales, sujeto a las condiciones éticas de HL3 y a esta declaración.
+Debe reconocerse expresamente la autoría de Víctor Estrada Díaz, conservarse
+la referencia a su obra, esta licencia y los avisos originales, e identificarse
+las modificaciones y sus responsables sin atribuir al autor cambios ajenos.
+Los derivados del material aquí licenciado deben conservar estas condiciones.
+
+3. CONDICIÓN ADICIONAL NO COMERCIAL
+No se concede autorización para la explotación comercial del código original
+del autor ni de sus derivados sin autorización previa, expresa y por escrito
+de Víctor Estrada Díaz. Esta condición se aplica también a las facultades de
+las secciones 2.1 y 2.2 de la base HL3 cuando impliquen explotación comercial.
+No se ofrece HL3 estándar como alternativa para eludir esta condición en las
+nuevas concesiones expresamente identificadas con esta adaptación.
+
+Se entiende por explotación comercial un uso dirigido principalmente a
+obtener una ventaja comercial o contraprestación monetaria, incluida la venta
+de copias o derivados y la incorporación del código a productos o servicios
+comerciales. La atribución, la disponibilidad pública del código o la ausencia
+de cobro por la descarga no constituyen por sí mismas un permiso comercial.
+Una autorización comercial requiere un acuerdo escrito que delimite su
+alcance y conserve la autoría y las condiciones éticas. No se presume concedida.
+
+4. CONDICIONES ÉTICAS
+Se mantienen las condiciones éticas de la base HL3. Además, el autor prohíbe
+destinar su material a guerra, dominación, explotación de personas, vigilancia
+masiva, discriminación, daño ambiental o usos contrarios a los derechos humanos
+o a la dignidad humana. Un acuerdo comercial no levanta estas prohibiciones.
+
+5. VERSIONES ANTERIORES Y CÓDIGO CONSERVADO
+Esta declaración regula nuevas concesiones expresamente identificadas con
+VED-HL3-NC. No revoca ni restringe retroactivamente derechos válidamente
+concedidos bajo licencias anteriores. La mera adición de este documento no
+convierte todas las versiones pasadas en no comerciales ni elimina el acceso
+a ellas. Cada versión se interpreta con sus avisos y concesiones aplicables.
+
+Las copias de máquinas congeladas pueden conservar sus bytes y sus avisos
+históricos. El manifiesto de licencias de esta entrega permite identificarlas.
+No modificar sus huellas ni sus avisos para aparentar una concesión distinta.
+La referencia a esta adaptación en una distribución nueva no niega los
+permisos anteriores que un destinatario pudiera acreditar.
+
+6. ALCANCE Y TERCEROS
+La licencia solo alcanza los derechos que corresponden al autor sobre su
+código original. No cambia licencias de dependencias, referencias, aportaciones
+de terceros ni textos o código con una licencia aplicable distinta. No crea
+derechos exclusivos sobre ideas, hechos o conocimientos que no los tengan.
+Los textos del autor mantienen CC BY-NC-SA 4.0, salvo indicación específica.
+
+7. AVISOS Y COPIAS
+Conservar esta declaración y el enlace a la base HL3 con las copias y derivados.
+El identificador abreviado o un comentario en un archivo no sustituye el texto
+completo. Los avisos deben acompañar también las distribuciones electrónicas.
+El autor conserva la posibilidad de acordar otras licencias por escrito.
+
+8. LÍMITES
+El material se facilita sin garantías en la medida permitida por la normativa
+aplicable. Este texto no garantiza la eficacia de una reclamación, no sustituye
+asesoramiento jurídico y no modifica derechos imperativos. Ante discrepancias
+de traducción de esta declaración del autor, el texto español es la referencia,
+sin alterar el significado de la base HL3 ni los derechos anteriores.

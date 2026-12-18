@@ -286,24 +286,40 @@
     {
       "file": "ES_46_RV6.md",
       "role": "Contexto: clases de onda y transporte entre marcos",
-      "sha256": "658438ebb7686582224ed865ad561661c0e03e58974c14b31f8389ccfa9d90f1",
-      "bytes": 41601,
+      "sha256": "7e7d9963615aadd0f1af1f0d23fd6463a941270f1057dcb98d5464197a3ae2c9",
+      "bytes": 92749,
       "references": [
         {
-          "line": 590,
+          "line": 604,
           "text": "No existe una cuarta clase de onda respecto del cierre que no haya sido considerada."
         },
         {
-          "line": 1505,
+          "line": 1497,
+          "text": "La estabilidad transportada significa que $z$ es estable exactamente cuando $f^{-1}(z)$ es estable en VED. Como allí la estabilidad equivale a $\\rho_{\\rm VED}=0$, resulta que $z$ es estable exactamente cuando $\\rho_T(z)=0$. Del mismo modo, la clase inestable transportada conserva los valores $0<\\rho_T(z)\\le1/2$."
+        },
+        {
+          "line": 1537,
           "text": "\\text{clase estable},"
         },
         {
-          "line": 1513,
+          "line": 1545,
           "text": "\\text{clase no estable}"
         },
         {
-          "line": 1923,
+          "line": 1567,
+          "text": "$\\rho_R(z)\\neq0$. En particular, por la construcción de $Z_{\\rm Rim}^{\\rm nt}$, se afirma que todo cero no trivial pertenece a la clase estable transportada y, por la equivalencia anterior, su coordenada transversal es cero. Se escriben conjuntamente las dos conclusiones de la cadena deductiva:"
+        },
+        {
+          "line": 1887,
+          "text": "Desarrollo. En VED, los estados estables corresponden a rho igual a cero y los inestables a rho positivo. La clasificación abarca todos los puntos de los universos definidos, y el transporte conserva la misma coordenada y ambas clases en las dos direcciones. rhoEta es esa coordenada aplicada al argumento de la función zeta de Riemann."
+        },
+        {
+          "line": 1989,
           "text": "Sin embargo, dentro del transporte establecido, la identidad de cero ya dada en $U_{\\rm Rim}$ debe localizarse en la clase transversal compatible con el estado estable de $U_{\\rm VED}$, porque $U_{\\rm VED}$ ha demostrado exhaustivamente que la estabilidad sólo ocurre en"
+        },
+        {
+          "line": 3248,
+          "text": "Las dos clases de origen del argumento son"
         }
       ]
     }
